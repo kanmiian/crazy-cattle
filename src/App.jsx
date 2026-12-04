@@ -1,3 +1,4 @@
+import { officialDownloadAnswer, officialDownloadQuestion, officialDownloadUrl } from './data/crazyCattleRelease.mjs';
 import React, { useState, useEffect, lazy, Suspense, useCallback, useMemo, useRef } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
 import './index.css'
@@ -823,70 +824,16 @@ const AppContent = () => {
 };
 
 const MainContent = () => {
-  // 添加必要的状态变量
-  const [iframeLoaded, setIframeLoaded] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const gameContainerRef = useRef(null);
-
-  // 处理 iframe 加载完成的回调
-  const handleIframeLoad = () => {
-    setIframeLoaded(true);
-  };
-
-  // 处理滚动到指定区域的函数
-  const handleScrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  // 处理网页全屏
-  const handleWebFullscreen = () => {
-    if (gameContainerRef.current) {
-      if (!isFullscreen) {
-        gameContainerRef.current.style.height = '100vh';
-        gameContainerRef.current.style.position = 'fixed';
-        gameContainerRef.current.style.top = '0';
-        gameContainerRef.current.style.left = '0';
-        gameContainerRef.current.style.zIndex = '1000';
-        setIsFullscreen(true);
-      } else {
-        gameContainerRef.current.style.height = '70vh';
-        gameContainerRef.current.style.position = 'relative';
-        gameContainerRef.current.style.top = 'auto';
-        gameContainerRef.current.style.left = 'auto';
-        gameContainerRef.current.style.zIndex = 'auto';
-        setIsFullscreen(false);
-      }
-    }
-  };
-
-  // 处理浏览器全屏
-  const handleBrowserFullscreen = () => {
-    if (!document.fullscreenElement) {
-      gameContainerRef.current?.requestFullscreen();
-    } else {
-      document.exitFullscreen();
-    }
-  };
-
-  const gameSrc = '/game/index.html';
-
   return (
     <>
       <div id="top">
         <header className="hero">
           <h1>Crazy Cattle 3D</h1>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: '#475569', margin: '0.5rem 0 1rem' }}>Sheep Battle Royale Across Ireland, Iceland &amp; New Zealand</h2>
-          <p className="tagline">Experience the wildest sheep and cattle chaos simulator online! Play Crazy Cattle 3D now and join the ultimate physics-based battle royale where sheep and cattle compete for survival!</p>
+          <p className="tagline">A physics-based sheep battle royale. Learn how the three maps play, then get the official desktop release.</p>
           <div className="button-group">
-            <button onClick={() => handleScrollToSection('game')} className="btn">
-              <span>🎮</span> Play Now
-            </button>
-            <button onClick={() => handleScrollToSection('download')} className="btn secondary">
-              <span>⬇️</span> Download
-            </button>
+            <a href={officialDownloadUrl} className="btn">Download on itch.io</a>
+            <Link to="/crazy-cattle-3d-guide" className="btn secondary">Strategy guide</Link>
             <button onClick={() => window.open('https://ko-fi.com/ashing', '_blank')} className="btn kofi">
               <span>☕️</span> Support on Ko-fi
             </button>
@@ -894,97 +841,46 @@ const MainContent = () => {
         </header>
       </div>
 
-      <section id="game" className="iframe-section">
-        <div className="game-container" ref={gameContainerRef}>
-          {!iframeLoaded && (
-            <div className="loading-placeholder">
-              <img
-                src="/images/crazycattle-preview.webp"
-                alt="Crazy Cattle 3D Preview"
-                className="preview-img"
-              />
-              <div className="loading-overlay">
-                <div className="loading-text">Loading Game...</div>
-              </div>
-            </div>
-          )}
-          <iframe
-            title="Crazy Cattle 3D - Sheep Battle Royale Game"
-            src={gameSrc}
-            allowFullScreen
-            frameBorder="0"
-            allow="cross-origin-isolated; fullscreen; autoplay"
-            onLoad={handleIframeLoad}
-            style={{
-              display: 'block',
-              opacity: iframeLoaded ? 1 : 0,
-              transition: 'opacity 0.3s ease',
-              width: '100%',
-              height: '100%',
-              border: '0'
-            }}
-          ></iframe>
-          <div className="game-controls">
-            <button onClick={handleWebFullscreen} className="control-btn" title="Web Fullscreen">
-              {isFullscreen ? '⤓' : '⤢'}
-            </button>
-            <button onClick={handleBrowserFullscreen} className="control-btn" title="Browser Fullscreen">
-              ⛶
-            </button>
-          </div>
-        </div>
+      <section id="game" className="download-section" aria-labelledby="official-release">
+        <h2 id="official-release">Official desktop release</h2>
+        <img
+          src="/images/crazycattle-preview.webp"
+          alt="Crazy Cattle 3D gameplay"
+          width="640"
+          height="480"
+          style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }}
+        />
+        <details>
+          <summary>{officialDownloadQuestion}</summary>
+          <p>{officialDownloadAnswer}</p>
+        </details>
       </section>
 
       <section className="hub-quick-features" style={{ maxWidth: '1200px', margin: '1.5rem auto 2.5rem', padding: '0 1rem' }}>
-        <div style={{
-          background: '#eff6ff',
-          border: '1px solid #bfdbfe',
-          borderRadius: '8px',
-          padding: '12px 18px',
-          marginBottom: '1.25rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '8px',
-          fontSize: '0.92rem',
-          color: '#1e40af'
-        }}>
-          <div>
-            <strong>💻 Best Desktop Experience:</strong> Crazy Cattle 3D momentum physics are optimized for keyboard (WASD) and mouse control. Playing on smartphone or tablet?
-          </div>
-          <Link to="/crazy-cattle-3d-mobile" className="btn primary" style={{ padding: '6px 14px', fontSize: '0.85rem' }}>
-            📱 Open Mobile Touch Edition
-          </Link>
-        </div>
-
+        <h2>Game guides and downloads</h2>
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
           gap: '1rem'
         }}>
-          <Link to="/crazy-cattle-3d-unblocked" className="feature-card" style={{ textDecoration: 'none', color: 'inherit', margin: 0, padding: '16px' }}>
-            <h4 style={{ margin: '0 0 6px 0', color: '#2563eb' }}>🔓 Unblocked Mode</h4>
-            <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569' }}>Play on school Chromebooks and restricted networks with zero setup.</p>
-          </Link>
           <Link to="/crazy-cattle-3d-guide" className="feature-card" style={{ textDecoration: 'none', color: 'inherit', margin: 0, padding: '16px' }}>
-            <h4 style={{ margin: '0 0 6px 0', color: '#2563eb' }}>📖 Strategy &amp; Maps</h4>
+            <h3 style={{ margin: '0 0 6px 0', color: '#2563eb' }}>📖 Strategy &amp; Maps</h3>
             <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569' }}>Master Ireland hills, Iceland drop-offs, and New Zealand peaks.</p>
           </Link>
           <Link to="/crazy-cattle-3d-download" className="feature-card" style={{ textDecoration: 'none', color: 'inherit', margin: 0, padding: '16px' }}>
-            <h4 style={{ margin: '0 0 6px 0', color: '#2563eb' }}>⬇️ Official PC Build</h4>
+            <h3 style={{ margin: '0 0 6px 0', color: '#2563eb' }}>⬇️ Official PC Build</h3>
             <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569' }}>Support creator Anna Mayberry on itch.io for offline PC gaming.</p>
           </Link>
           <Link to="/cattle-crazy-3d" className="feature-card" style={{ textDecoration: 'none', color: 'inherit', margin: 0, padding: '16px' }}>
-            <h4 style={{ margin: '0 0 6px 0', color: '#2563eb' }}>🐄 Cattle Crazy Hub</h4>
+            <h3 style={{ margin: '0 0 6px 0', color: '#2563eb' }}>🐄 Cattle Crazy Hub</h3>
             <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569' }}>Search term disambiguation, mirror guide, and fan portal safety.</p>
           </Link>
           <Link to="/crazy-cattle-3d-how-to-play" className="feature-card" style={{ textDecoration: 'none', color: 'inherit', margin: 0, padding: '16px' }}>
-            <h4 style={{ margin: '0 0 6px 0', color: '#2563eb' }}>🎮 How to Play</h4>
+            <h3 style={{ margin: '0 0 6px 0', color: '#2563eb' }}>🎮 How to Play</h3>
             <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569' }}>Beginner keybinds, 4-phase match loop, and first 60s survival guide.</p>
           </Link>
           <Link to="/crazy-cattle-3d-how-to-win" className="feature-card" style={{ textDecoration: 'none', color: 'inherit', margin: 0, padding: '16px' }}>
-            <h4 style={{ margin: '0 0 6px 0', color: '#16a34a' }}>🏆 How to Win</h4>
+            <h3 style={{ margin: '0 0 6px 0', color: '#16a34a' }}>🏆 How to Win</h3>
             <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569' }}>Pro 45-degree flank collisions, momentum rules, and endgame positioning.</p>
           </Link>
         </div>
@@ -1004,9 +900,7 @@ const MainContent = () => {
               />
             </div>
             <div className="best-result-cta">
-              <button onClick={() => handleScrollToSection('game')} className="btn">
-                <span>🎮</span> Play Now and Beat the Record!
-              </button>
+              <Link to="/crazy-cattle-3d-how-to-win" className="btn">Read the strategy guide</Link>
             </div>
           </div>
         </div>
@@ -1017,10 +911,10 @@ const MainContent = () => {
           <span role="img" aria-label="download">⬇️</span> 
           Download Crazy Cattle 3D - Sheep Battle Royale
         </h2>
-        <p>This exciting sheep and cattle battle royale game is also available for offline play. Click below to download Crazy Cattle 3D from itch.io:</p>
+        <p>Get the official desktop version for Windows, macOS, or Linux from the creator’s itch.io page.</p>
         <div className="download-buttons">
         <a
-          href="https://4nn4t4t.itch.io/crazycattle3d"
+          href={officialDownloadUrl}
           target="_blank"
           rel="noopener noreferrer nofollow"
           className="download-link"
@@ -1057,15 +951,6 @@ const MainContent = () => {
             <span>🐄</span> Crazy Cattle 3D Official Guides &amp; Modes
           </h3>
           <div className="new-games-grid" style={{ marginBottom: '1.5rem' }}>
-            <Link to="/crazy-cattle-3d-unblocked" className="new-game-card">
-              <img src="/images/crazycattle-preview.webp" alt="Crazy Cattle 3D Unblocked" loading="lazy" />
-              <div className="new-game-card-body">
-                <span className="new-game-tag" style={{ background: '#dcfce7', color: '#166534' }}>Flagship Edition</span>
-                <h3>🔓 Crazy Cattle 3D Unblocked</h3>
-                <p>Play free on school Chromebooks and restricted networks without downloads.</p>
-                <strong>Zero Setup Required</strong>
-              </div>
-            </Link>
             <Link to="/crazy-cattle-3d-guide" className="new-game-card">
               <img src="/images/crazycattle-preview.webp" alt="Crazy Cattle 3D Guide" loading="lazy" />
               <div className="new-game-card-body">

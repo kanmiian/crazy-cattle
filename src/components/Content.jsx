@@ -186,25 +186,7 @@ const About = () => {
           System Requirements
         </h3>
         <div className="requirements">
-          <p>
-            Crazy Cattle 3D is designed to run smoothly on most modern computers. Here are the recommended 
-            specifications:
-          </p>
-          <ul>
-            <li><strong>Browser:</strong> Modern web browser (Chrome, Firefox, Safari, or Edge) with 
-            WebGL support</li>
-            <li><strong>Internet Connection:</strong> Stable connection for online play</li>
-            <li><strong>Input Devices:</strong> Keyboard and mouse for optimal control</li>
-            <li><strong>RAM:</strong> Minimum 4GB RAM recommended</li>
-            <li><strong>Graphics:</strong> Graphics card with WebGL support</li>
-            <li><strong>Processor:</strong> Dual-core processor or better</li>
-            <li><strong>Storage:</strong> Minimal storage required for browser cache</li>
-          </ul>
-          <p>
-            For the best experience, we recommend using a computer with at least 8GB RAM and a dedicated 
-            graphics card. The game is optimized for desktop play and may not perform optimally on mobile 
-            devices.
-          </p>
+          <p>The creator provides desktop downloads for Windows, macOS, and Linux. Choose your operating system on the official itch.io page and check the notes there for the current build. Plan to use a keyboard and mouse.</p>
         </div>
       </div>
 

@@ -886,6 +886,7 @@ body {
   transform: translateY(-5px);
 }
 
+.feature-card h3,
 .feature-card h4 {
   color: var(--primary-color);
   margin-top: 0;

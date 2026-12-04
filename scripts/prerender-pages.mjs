@@ -1,3 +1,4 @@
+import { officialDownloadAnswer, officialDownloadQuestion, officialDownloadUrl, releaseFaq } from '../src/data/crazyCattleRelease.mjs';
 import { legacyGamesData } from './legacy-game-content.mjs';
 
 function getRelatedGames(targetGame, allGames) {
@@ -101,52 +102,15 @@ async function runPrerender() {
     ]
   };
 
-  const faqPageSchema = {
+  const faqSchema = (items) => ({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Is Crazy Cattle 3D completely free to play?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, Crazy Cattle 3D is 100% free to play in your web browser. There are no pay-to-win microtransactions, paywalls, or mandatory subscriptions required to access any of the three maps (Ireland, Iceland, New Zealand).'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I play Crazy Cattle 3D unblocked at school or work?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! The browser version runs on standard client-side WebGL/HTML5 without requiring administrator installation, desktop executables, or third-party plugins. It runs seamlessly on school Chromebooks, library laptops, and managed office networks where app downloads are restricted.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'Do I need to download or install files to play Crazy Cattle 3D?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No download is required to play online. You can play directly inside modern browsers (Chrome, Edge, Firefox, Safari). However, if you prefer an offline standalone PC version with raw local performance, the original creator Anna Mayberry provides an official download on itch.io.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I play Crazy Cattle 3D on mobile devices (Android & iPhone)?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Crazy Cattle 3D is primarily built for desktop computers using keyboard (WASD) and mouse controls for optimal physics precision. While modern mobile browsers with WebGL support can load our mobile-adapted touch interface, please note that intense ragdoll physics simulations require substantial mobile processing power and physical keys remain recommended for competitive play.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'Is Crazy Cattle 3D multiplayer or single-player against AI?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Crazy Cattle 3D currently features fast-paced single-player battle royale matches against a herd of simulated AI bots. We are completely honest with our community: there is currently no true peer-to-peer or server-authoritative live multiplayer PvP matchmaking. A synchronized online multiplayer mode is in community development and experimental stages, but today\'s core gameplay is an offline-capable AI survival arena.'
-        }
-      }
-    ]
-  };
+    mainEntity: items.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a }
+    }))
+  });
 
   const routesData = new Map();
 
@@ -156,48 +120,39 @@ async function runPrerender() {
     description: 'Play free online: Crazy Cattle 3D is a browser physics battle royale across Ireland, Iceland, and New Zealand with responsive controls and zero downloads.',
     canonical: `${BASE_URL}/`,
     h1: 'Crazy Cattle 3D',
+    extraSchema: faqSchema([{ q: officialDownloadQuestion, a: officialDownloadAnswer }]),
     contentHtml: `
       <header class="hero">
         <h1>Crazy Cattle 3D</h1>
         <h2 style="font-size:1.25rem;font-weight:600;color:#475569;margin:0.5rem 0 1rem;">Sheep Battle Royale Across Ireland, Iceland &amp; New Zealand</h2>
-        <p class="tagline">Experience the wildest sheep and cattle chaos simulator online! Play Crazy Cattle 3D now and join the ultimate physics-based battle royale where sheep and cattle compete for survival across Ireland, Iceland, and New Zealand!</p>
+        <p class="tagline">A physics-based sheep battle royale. Learn how the three maps play, then get the official desktop release.</p>
         <div class="button-group">
-          <a href="#game" class="btn"><span>🎮</span> Play Now</a>
-          <a href="/crazy-cattle-3d-unblocked" class="btn secondary"><span>🔓</span> Unblocked Mode</a>
-          <a href="/crazy-cattle-3d-guide" class="btn secondary"><span>📖</span> Strategy Guide</a>
+          <a href="${officialDownloadUrl}" class="btn">Download on itch.io</a>
+          <a href="/crazy-cattle-3d-guide" class="btn secondary">Strategy guide</a>
+          <a href="https://ko-fi.com/ashing" class="btn kofi">Support on Ko-fi</a>
         </div>
       </header>
-      <section id="game" class="iframe-section">
-        <div class="game-container">
-          <iframe
-            title="Crazy Cattle 3D - Sheep Battle Royale Game"
-            src="/game/index.html"
-            allowfullscreen=""
-            frameborder="0"
-            allow="cross-origin-isolated; fullscreen; autoplay"
-            style="display:block;width:100%;height:100%;border:0;"
-          ></iframe>
-        </div>
+      <section id="game" class="download-section" aria-labelledby="official-release">
+        <h2 id="official-release">Official desktop release</h2>
+        <img src="/images/crazycattle-preview.webp" alt="Crazy Cattle 3D gameplay" width="640" height="480" style="max-width:100%;height:auto;margin:0 auto;" />
+        <details>
+          <summary>${escapeHtml(officialDownloadQuestion)}</summary>
+          <p>${escapeHtml(officialDownloadAnswer)}</p>
+        </details>
       </section>
       <section class="hub-quick-features" style="max-width:1200px;margin:2rem auto;padding:0 1rem;">
-        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:14px;margin-bottom:1.5rem;color:#1e40af;">
-          <strong>💻 Best Desktop Experience:</strong> Crazy Cattle 3D momentum physics are optimized for keyboard (WASD) and mouse. Playing on smartphone? <a href="/crazy-cattle-3d-mobile" style="color:#2563eb;font-weight:700;">Open Mobile Edition &rarr;</a>
-        </div>
+        <h2>Game guides and downloads</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;">
-          <a href="/crazy-cattle-3d-unblocked" class="feature-card" style="text-decoration:none;color:inherit;padding:16px;">
-            <h4 style="color:#2563eb;margin:0 0 6px 0;">🔓 Unblocked Mode</h4>
-            <p style="margin:0;font-size:0.88rem;color:#475569;">Play on school Chromebooks and restricted networks without downloads.</p>
-          </a>
           <a href="/crazy-cattle-3d-guide" class="feature-card" style="text-decoration:none;color:inherit;padding:16px;">
-            <h4 style="color:#2563eb;margin:0 0 6px 0;">📖 Strategy &amp; Maps</h4>
+            <h3 style="color:#2563eb;margin:0 0 6px 0;">📖 Strategy &amp; Maps</h3>
             <p style="margin:0;font-size:0.88rem;color:#475569;">Master Ireland hills, Iceland drop-offs, and New Zealand mountain peaks.</p>
           </a>
           <a href="/crazy-cattle-3d-download" class="feature-card" style="text-decoration:none;color:inherit;padding:16px;">
-            <h4 style="color:#2563eb;margin:0 0 6px 0;">⬇️ Official PC Build</h4>
+            <h3 style="color:#2563eb;margin:0 0 6px 0;">⬇️ Official PC Build</h3>
             <p style="margin:0;font-size:0.88rem;color:#475569;">Support creator Anna Mayberry on itch.io for offline PC play.</p>
           </a>
           <a href="/cattle-crazy-3d" class="feature-card" style="text-decoration:none;color:inherit;padding:16px;">
-            <h4 style="color:#2563eb;margin:0 0 6px 0;">🐄 Cattle Crazy Hub</h4>
+            <h3 style="color:#2563eb;margin:0 0 6px 0;">🐄 Cattle Crazy Hub</h3>
             <p style="margin:0;font-size:0.88rem;color:#475569;">Search term disambiguation, mirror safety, and community guidance.</p>
           </a>
         </div>
@@ -474,11 +429,7 @@ async function runPrerender() {
       <div class="faq-page" style="max-width:1200px;margin:0 auto;padding:2rem 1rem;">
         <h1>Crazy Cattle 3D FAQ &amp; Player Guide</h1>
         <h2>Essential Player Questions</h2>
-        <div class="faq-item"><h3>Is Crazy Cattle 3D completely free to play?</h3><p>Yes, 100% free with no microtransactions.</p></div>
-        <div class="faq-item"><h3>Can I play Crazy Cattle 3D unblocked at school?</h3><p>Yes, runs in standard WebGL without software installation.</p></div>
-        <div class="faq-item"><h3>Do I need to download files to play?</h3><p>No download is required to play online in your browser.</p></div>
-        <div class="faq-item"><h3>Can I play Crazy Cattle 3D on mobile?</h3><p>Yes, mobile touch interface is supported on modern phone browsers, though desktop keyboard (WASD) is recommended for best physics control.</p></div>
-        <div class="faq-item"><h3>Is Crazy Cattle 3D multiplayer or single-player against AI?</h3><p>Currently single-player battle royale against a herd of simulated AI bots. Real-time multiplayer is in experimental development.</p></div>
+        ${releaseFaq.map(({ q, a }) => `<div class="faq-item"><h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p></div>`).join('\n        ')}
       </div>
     `
   });
@@ -928,7 +879,7 @@ async function runPrerender() {
 
   // 注入 FAQPage 结构化数据
   if (routesData.has('/faq')) {
-    routesData.get('/faq').schema = faqPageSchema;
+    routesData.get('/faq').schema = faqSchema(releaseFaq);
   }
 
   console.log(`Prepared pre-rendered data for ${routesData.size} routes.`);
@@ -963,6 +914,10 @@ async function runPrerender() {
       } else {
         html = html.replace('</head>', `${schemaScript}\n  </head>`);
       }
+    }
+
+    if (data.extraSchema) {
+      html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(data.extraSchema)}</script>\n</head>`);
     }
 
     // 注入预渲染原生内容到 <div id="root">
