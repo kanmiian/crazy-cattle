@@ -386,10 +386,10 @@ async function runPrerender() {
 
         <h2>2. A Full Match in 4 Stages</h2>
         <ol>
-          <li><strong>Stage 1: Spawn &amp; Dispersal (0-15s):</strong> 12-16 sheep spawn together. Turn 90 degrees outward and escape the initial pile-up.</li>
+          <li><strong>Stage 1: Spawn &amp; Dispersal (0-15s):</strong> The full herd spawns together. Turn 90 degrees outward and escape the initial pile-up.</li>
           <li><strong>Stage 2: Momentum Farming (15-60s):</strong> Use downhill slopes to build speed while aggressive bots eliminate each other.</li>
           <li><strong>Stage 3: Ring Compression (60-120s):</strong> The boundary shrinks. Move toward the central high ground early.</li>
-          <li><strong>Stage 4: Sudden-Death Showdown (120s+):</strong> Only 2-3 sheep remain. Wait for the rival to charge, dodge sideways, and counter-strike!</li>
+          <li><strong>Stage 4: Sudden-Death Showdown (120s+):</strong> Only a handful of sheep remain. Wait for the rival to charge, dodge sideways, and counter-strike!</li>
         </ol>
 
         <h2>3. Beginner Checklist: First 60 Seconds</h2>
@@ -902,10 +902,10 @@ async function runPrerender() {
 
         <h2>2. A Full Match in 4 Stages</h2>
         <ol>
-          <li><strong>Stage 1: Spawn &amp; Dispersal (0-15s):</strong> 12-16 sheep spawn together. Turn 90 degrees outward and escape the initial pile-up.</li>
+          <li><strong>Stage 1: Spawn &amp; Dispersal (0-15s):</strong> The full herd spawns together. Turn 90 degrees outward and escape the initial pile-up.</li>
           <li><strong>Stage 2: Momentum Farming (15-60s):</strong> Use downhill slopes to build speed while aggressive bots eliminate each other.</li>
           <li><strong>Stage 3: Ring Compression (60-120s):</strong> The boundary shrinks. Move toward the central high ground early.</li>
-          <li><strong>Stage 4: Sudden-Death Showdown (120s+):</strong> Only 2-3 sheep remain. Wait for the rival to charge, dodge sideways, and counter-strike!</li>
+          <li><strong>Stage 4: Sudden-Death Showdown (120s+):</strong> Only a handful of sheep remain. Wait for the rival to charge, dodge sideways, and counter-strike!</li>
         </ol>
 
         <h2>3. Match Walkthrough: 4 Core Survival Steps</h2>

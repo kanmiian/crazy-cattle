@@ -14,7 +14,7 @@
   "sourceUrl": "https://krillion.io",
   "sourceName": "Krillion.io",
   "sourceStatus": "Official Krillion daily browser puzzle live at Dive #120",
-  "trendLabel": "Viral Reverse-Rarity Trivia (Opportunity 88)",
+  "trendLabel": "Viral Reverse-Rarity Trivia",
   "playCta": "Play Krillion Daily Dive",
   "externalPlayOnly": true,
   "externalPlayCta": "Open Krillion.io Official Dive",
@@ -116,7 +116,7 @@
   },
   "indexing": {
     "order": 68,
-    "lastmod": "2026-11-13",
+    "lastmod": "2026-12-04",
     "changefreq": "weekly",
     "priority": 0.9
   },

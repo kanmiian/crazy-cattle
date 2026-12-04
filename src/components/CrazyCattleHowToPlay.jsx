@@ -249,7 +249,7 @@ const CrazyCattleHowToPlay = () => {
         <div className="features-grid" style={{ marginBottom: '2rem' }}>
           <div className="feature-card">
             <h4>🏁 Stage 1: Spawn &amp; Dispersal (0-15s)</h4>
-            <p>12-16 sheep spawn closely together. Do not attack immediately. Turn 90 degrees outward and move to free space before other sheep push you around.</p>
+            <p>The full herd spawns together. Do not attack immediately. Turn 90 degrees outward and move to free space before other sheep push you around.</p>
           </div>
           <div className="feature-card">
             <h4>🌾 Stage 2: Momentum Farming (15-60s)</h4>
@@ -261,7 +261,7 @@ const CrazyCattleHowToPlay = () => {
           </div>
           <div className="feature-card">
             <h4>🏆 Stage 4: Sudden-Death Showdown (120s+)</h4>
-            <p>Only 2-3 sheep remain in a tiny circle. Victory comes down to angle timing. Wait for the rival to charge, dodge sideways, and counter-strike!</p>
+            <p>Only a handful of sheep remain in a tiny circle. Victory comes down to angle timing. Wait for the rival to charge, dodge sideways, and counter-strike!</p>
           </div>
         </div>
 
