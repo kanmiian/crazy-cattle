@@ -12,6 +12,19 @@ export const browserGames = [
     ]
   },
   {
+    slug: 'lance-arena',
+    name: 'Lance Arena',
+    developer: 'PlayKovo',
+    publishedOn: '2026-12-06',
+    description: 'Steer a rider through a browser arena, collect orbs to extend your lance, and decide when to spend length on a dash.',
+    sections: [
+      ['Steer, dash and read the distance', 'On desktop, steer with the mouse, WASD or the arrow keys. Click or press Space to dash. On a touchscreen, drag to steer and tap Dash when you need the burst of speed. Try an open loop before approaching the busiest part of the arena. Look at the distance from the rider to the tip of your lance as you turn. That distance changes as you collect orbs and is easier to judge in clear space than in a crowd.'],
+      ['Build length before entering a crowd', 'Start with a short route that lets you collect several orbs without cutting across another rider. If a larger cluster appears near two rivals, choose a path along the outside instead of heading straight for the center. You can collect a few orbs while keeping a clear route away. Practice checking that exit before changing course for a reward. As your reach grows, there is less reason to squeeze into the same patch of ground as an opponent.'],
+      ['Use the dash when it changes the outcome', 'A dash costs a little lance length, so repeated bursts can undo the reach you just built. Save one for a moment when moving sooner matters, such as getting clear of a crowded approach. Notice the result when two lance tips meet. The rebound gives both riders a moment to reset, so a useful follow-up is to take the open lane and line up again. You can learn more from watching one clean exchange than from chasing every rider you see.'],
+      ['How it compares to Crazy Cattle 3D', 'Both games reward reading where a moving opponent will be before pressing a movement button. The sheep game adds hills and cliff edges, so your escape often depends on which way the ground slopes. Lance Arena puts the emphasis on changing reach and temporary bursts of speed. A useful drill in either game is to identify where you want to end up before committing. If the whole route is crowded, choose a slower approach and keep your options open.']
+    ]
+  },
+  {
     slug: 'flail-io',
     name: 'Flail.io',
     developer: 'TASAKA STUDIO',

@@ -22,8 +22,8 @@ const xmlEscape = (value) => String(value)
 
 const sitemapEntries = [
   ...staticSitemap.map((entry) => ({ content: { path: entry.path, indexing: entry } })),
-  ...browserGames.map(({ path }, index) => ({
-    content: { path, indexing: { order: 100 + index, lastmod: '2026-12-05', changefreq: 'monthly', priority: 0.6 } }
+  ...browserGames.map(({ path, publishedOn = '2026-12-05' }, index) => ({
+    content: { path, indexing: { order: 100 + index, lastmod: publishedOn, changefreq: 'monthly', priority: 0.6 } }
   })),
   ...games
 ].sort(sortByOrder('indexing'));
