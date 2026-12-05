@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { browserGames } from '../src/data/browserGames.mjs';
 import {
   loadGameContent,
   publicDirectory,
@@ -21,6 +22,9 @@ const xmlEscape = (value) => String(value)
 
 const sitemapEntries = [
   ...staticSitemap.map((entry) => ({ content: { path: entry.path, indexing: entry } })),
+  ...browserGames.map(({ path }, index) => ({
+    content: { path, indexing: { order: 100 + index, lastmod: '2026-12-05', changefreq: 'monthly', priority: 0.6 } }
+  })),
   ...games
 ].sort(sortByOrder('indexing'));
 

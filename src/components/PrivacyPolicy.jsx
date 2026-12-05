@@ -60,6 +60,11 @@ const PrivacyPolicy = () => {
         </section>
 
         <section>
+          <h2>Third-party browser games</h2>
+          <p>When you choose to play a game provided by PlayKovo, your browser connects to PlayKovo. It may use cookies or similar technology inside its player and handle gameplay or advertising data under its <a href="https://playkovo.com/privacy">privacy policy</a>.</p>
+        </section>
+
+        <section>
           <h2>5. Your Rights</h2>
           <p>You have the right to:</p>
           <ul>
@@ -92,4 +97,4 @@ const PrivacyPolicy = () => {
   );
 };
 
-export default PrivacyPolicy; 
+export default PrivacyPolicy;

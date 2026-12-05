@@ -1,4 +1,6 @@
-import { officialDownloadAnswer, officialDownloadQuestion, officialDownloadUrl, releaseFaq } from '../src/data/crazyCattleRelease.mjs';
+import { officialDownloadUrl, releaseFaq, unblockedGuide } from '../src/data/crazyCattleRelease.mjs';
+import { browserGames } from '../src/data/browserGames.mjs';
+import { homeGuide } from '../src/data/crazyCattleGuide.mjs';
 import { legacyGamesData } from './legacy-game-content.mjs';
 
 function getRelatedGames(targetGame, allGames) {
@@ -114,32 +116,53 @@ async function runPrerender() {
 
   const routesData = new Map();
 
+  const browserGameSchema = (game) => ({
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    name: game.name,
+    description: game.description,
+    url: `${BASE_URL}${game.path}`,
+    gamePlatform: 'Web Browser',
+    creator: { '@type': 'Organization', name: game.developer }
+  });
+
   // 1. 首页
   routesData.set('/', {
     title: 'Crazy Cattle 3D – Play Free Online, All 3 Maps & Controls',
     description: 'Play free online: Crazy Cattle 3D is a browser physics battle royale across Ireland, Iceland, and New Zealand with responsive controls and zero downloads.',
     canonical: `${BASE_URL}/`,
     h1: 'Crazy Cattle 3D',
-    extraSchema: faqSchema([{ q: officialDownloadQuestion, a: officialDownloadAnswer }]),
+    extraSchema: [faqSchema(releaseFaq), ...browserGames.map(browserGameSchema)],
     contentHtml: `
       <header class="hero">
         <h1>Crazy Cattle 3D</h1>
         <h2 style="font-size:1.25rem;font-weight:600;color:#475569;margin:0.5rem 0 1rem;">Sheep Battle Royale Across Ireland, Iceland &amp; New Zealand</h2>
-        <p class="tagline">A physics-based sheep battle royale. Learn how the three maps play, then get the official desktop release.</p>
+        <p class="tagline">Explore the maps and controls of the desktop sheep battle royale, or play related physics games in your browser.</p>
         <div class="button-group">
-          <a href="${officialDownloadUrl}" class="btn">Download on itch.io</a>
+          <a href="#game" class="btn">Play browser games</a>
           <a href="/crazy-cattle-3d-guide" class="btn secondary">Strategy guide</a>
           <a href="https://ko-fi.com/ashing" class="btn kofi">Support on Ko-fi</a>
         </div>
       </header>
-      <section id="game" class="download-section" aria-labelledby="official-release">
+      <section id="game" class="browser-games" aria-labelledby="browser-games-heading">
+        <h2 id="browser-games-heading">Play free physics games online</h2>
+        <p>These games are provided by PlayKovo.</p>
+        <ul class="browser-game-links">
+          ${browserGames.map(game => `<li><a href="${game.path}">${escapeHtml(game.name)}</a></li>`).join('')}
+        </ul>
+      </section>
+      <section class="download-section" aria-labelledby="official-release">
         <h2 id="official-release">Official desktop release</h2>
         <img src="/images/crazycattle-preview.webp" alt="Crazy Cattle 3D gameplay" width="640" height="480" style="max-width:100%;height:auto;margin:0 auto;" />
-        <details>
-          <summary>${escapeHtml(officialDownloadQuestion)}</summary>
-          <p>${escapeHtml(officialDownloadAnswer)}</p>
-        </details>
+        <p><a href="${officialDownloadUrl}">Download Crazy Cattle 3D on itch.io</a></p>
       </section>
+      <article class="home-strategy-guide">
+        ${homeGuide.map(([heading, paragraphs]) => `<section><h2>${escapeHtml(heading)}</h2>${paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</section>`).join('')}
+        <section>
+          <h2>Frequently asked questions</h2>
+          ${releaseFaq.map(({ q, a }) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}
+        </section>
+      </article>
       <section class="hub-quick-features" style="max-width:1200px;margin:2rem auto;padding:0 1rem;">
         <h2>Game guides and downloads</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;">
@@ -164,79 +187,46 @@ async function runPrerender() {
     `
   });
 
+  for (const game of browserGames) {
+    routesData.set(game.path, {
+      title: game.title,
+      description: game.description,
+      canonical: `${BASE_URL}${game.path}`,
+      schema: browserGameSchema(game),
+      contentHtml: `
+        <main class="browser-games">
+          <p><a href="/#game">More browser games</a></p>
+          <h1>${escapeHtml(game.name)}</h1>
+          <p>${escapeHtml(game.description)}</p>
+          <p>Developed by ${escapeHtml(game.developer)}. Hosted by <a href="${game.source}">PlayKovo</a>.</p>
+          <article class="browser-game-guide">
+            ${game.sections.map(([heading, paragraph]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(paragraph)}</p></section>`).join('')}
+            <p><a href="/crazy-cattle-3d-guide">Read the Crazy Cattle 3D strategy guide</a></p>
+          </article>
+        </main>`
+    });
+  }
+
   // 2. 5 个新增核心专题页
   routesData.set('/crazy-cattle-3d-unblocked', {
-    title: 'Crazy Cattle 3D Unblocked - Play Free at School & Work (2026)',
-    description: 'Play Crazy Cattle 3D unblocked online for free! Enjoy the physics battle royale on school Chromebooks and restricted networks without downloads or installation.',
+    title: unblockedGuide.title,
+    description: unblockedGuide.description,
     canonical: `${BASE_URL}/crazy-cattle-3d-unblocked`,
     contentHtml: `
-      <div class="game-page unblocked-page" style="max-width:1200px;margin:0 auto;padding:2rem 1rem;">
-        <h1>🔓 Crazy Cattle 3D Unblocked – Play Free at School &amp; Work</h1>
-        <p>Welcome to the dedicated unblocked portal for <strong>Crazy Cattle 3D</strong>. Designed specifically for students on school Chromebooks, library computers, and casual gamers on restricted office networks, this version bypasses third-party software installation requirements by utilizing pure client-side WebGL canvas technology. Jump directly into physics-driven sheep battle royale matches with zero downloads, zero account registration, and zero administrative privilege requests.</p>
-
-        <h2>Why Is Crazy Cattle 3D Unblocked So Popular on Restricted Networks?</h2>
-        <p>Students, library visitors, and casual gamers in managed academic environments often face strict administrative restrictions, institutional firewalls, and application locks that prevent executing standalone software (.exe, .dmg, or .msi installers). Crazy Cattle 3D Unblocked resolves this barrier by executing the entire 3D momentum simulation directly inside standard web browser canvas memory via WebGL and WebAssembly. As long as your browser supports HTML5 graphics rendering, you can launch immediately into chaotic sheep battle royale matches without leaving traces on local storage.</p>
-
-        <h3>Key Advantages of the WebGL Unblocked Edition</h3>
-        <ul>
-          <li><strong>Firewall &amp; Chromebook Friendly:</strong> Runs cleanly via standard HTTPS (Port 443) protocol, making it accessible on school Wi-Fi, classroom Chromebooks, and campus networks without triggering proxy blocks or domain filters.</li>
-          <li><strong>Zero Download, Zero Setup:</strong> No extensions, Flash emulators, or .zip extracts necessary. Just open the page, press Play, and battle inside your browser window.</li>
-          <li><strong>Complete 3-Map Roster:</strong> Access Ireland, Iceland, and New Zealand with all ragdoll collision physics, dynamic hills, and hazard zones completely intact from the original engine.</li>
-        </ul>
-
-        <h2>Technical WebGL Architecture: Why It Bypasses School Firewalls Safely</h2>
-        <p>Enterprise campus filtering tools like GoGuardian, Securly, Lightspeed Systems, and Fortinet monitor network traffic for suspicious executable transfers, peer-to-peer protocols, and unauthorized port bindings. Crazy Cattle 3D Unblocked communicates strictly over transport layer security (TLS 1.3) using identical protocols to educational portals like Google Classroom, Canvas, or Khan Academy.</p>
-        <p>When you launch a session, your browser retrieves pre-compiled WebAssembly binaries and 3D mesh geometry into a secure client-side sandbox. The code executes exclusively within the ephemeral memory space allocated to your active browser tab. Once the tab is closed, all allocated memory buffers are instantly released. The game never writes executable files to the host operating system, reads local documents, or requires elevated system permissions.</p>
-
-        <h2>Complete 3-Map Geography Breakdown for Unblocked Sessions</h2>
-        <p>Unlike stripped-down clone mirrors that only offer a single flat arena, this unblocked edition delivers the authentic three-environment geographic roster created by indie developer Anna Mayberry:</p>
-        <h3>1. Ireland – Rolling Grassy Slopes &amp; Kinetic Downhill Rushes</h3>
-        <p>The Ireland arena features gentle rolling pastures, lush emerald grass, and an open perimeter cliff without protective fencing. Ireland serves as the premier training ground for mastering momentum-based collision mechanics. Because gravity multiplies your forward velocity while running downhill, a lightweight sheep descending a slope can easily overpower a stationary or uphill rival. However, excessive downhill speed near the outer ring will frequently carry your own momentum straight into the ocean. Always tap the reverse brake (S key) just prior to impact to arrest your forward vector while sending your opponent flying.</p>
-        <h3>2. Iceland – Slippery Basalt Cliffs &amp; Volcanic Drop-Offs</h3>
-        <p>Iceland introduces treacherous volcanic rock formations, low-friction icy plateaus, and lethal vertical drop-offs. The reduced surface friction on Iceland roughly doubles your braking distance, punishing erratic steering. Winning on Iceland revolves around the 'Matador Sidestep' maneuver: position yourself near a perimeter ledge, wait for an aggressive AI competitor to charge you at full speed, and execute a sharp 90-degree lateral dodge (A or D key) during the final fraction of a second. The rushing bot will carry its unguided kinetic energy directly over the cliff.</p>
-        <h3>3. New Zealand – High-Altitude Ridges &amp; Vertical Recovery</h3>
-        <p>The New Zealand arena is the most challenging battlefield in the rotation, dominated by steep alpine ridges, narrow mountain crests, and jagged lower rock shelves. In New Zealand, anchoring the central high plateau is critical for survival. Animals knocked from the upper tier plunge violently down multi-layered cliff shelves. If your sheep is launched airborne, immediately turn your camera toward the mountain spine and pulse your forward key to attempt an emergency friction catch against lower rock ledges before dropping out of bounds.</p>
-
-        <h2>Controls &amp; Collision Physics Meta: PC Keyboard vs. Chromebook Touchpad</h2>
-        <ul>
-          <li><strong>W or Up Arrow:</strong> Accelerate forward and build linear speed. Essential for generating collision knockback.</li>
-          <li><strong>S or Down Arrow:</strong> Apply immediate friction braking and reverse gear. Crucial for stopping safely near cliff perimeters.</li>
-          <li><strong>A or Left Arrow:</strong> Steer left and bank into turns. Combine with forward momentum for sweeping flank maneuvers.</li>
-          <li><strong>D or Right Arrow:</strong> Steer right and bank into turns.</li>
-          <li><strong>Spacebar:</strong> Deliver an explosive forward ram or jump-recover when bumped into the air.</li>
-          <li><strong>Mouse Movement:</strong> Pan the 360-degree orbital camera to track incoming rushes from peripheral blind spots.</li>
-        </ul>
-        <p><strong>The 45-Degree Flank Striking Rule:</strong> Avoid head-on impacts against oncoming competitors. Symmetrical head-on collisions cause reciprocal recoil, launching both animals backward with equal force. Instead, strike opponents at an oblique 45-degree angle against their rear flank. Oblique collisions introduce sudden rotational torque, spinning the rival model onto its side and completely breaking its wheel traction.</p>
-
-        <h2>Chromebook &amp; Low-End Laptop Performance Optimization Guide</h2>
-        <ol>
-          <li><strong>Close Resource-Heavy Background Tabs:</strong> Cloud applications such as Google Classroom, Google Docs, and YouTube stream data continually in the background. Close non-essential tabs prior to launching the 3D canvas.</li>
-          <li><strong>Verify Hardware Acceleration:</strong> Navigate to your browser settings, search for 'Hardware Acceleration', and verify that 'Use graphics acceleration when available' is switched ON. This delegates 3D vertex processing to your GPU.</li>
-          <li><strong>Utilize Fullscreen Display:</strong> Click the browser fullscreen button (⛶) or press F11. Dedicated fullscreen mode bypasses browser window compositing pipelines, significantly improving frame stability and locking mouse tracking inside the arena.</li>
-          <li><strong>Clear Memory Buffer:</strong> If you notice intermittent stutter after extended gameplay sessions, simply refresh the browser tab to clear the WebGL texture cache.</li>
-        </ol>
-
-        <h2>Frequently Asked Questions About Crazy Cattle 3D Unblocked</h2>
-        <div class="faq-item">
-          <h4>Is Crazy Cattle 3D Unblocked completely free to play?</h4>
-          <p>Yes. The browser edition is 100% free with no microtransactions, paywalls, or premium subscriptions. All maps, physics features, and gameplay mechanics are accessible immediately upon page load.</p>
-        </div>
-        <div class="faq-item">
-          <h4>Can I play Crazy Cattle 3D on school Wi-Fi without a VPN?</h4>
-          <p>Yes. Because the game is hosted on standard web protocols using HTTPS and WebGL without peer-to-peer torrent connections or external proxy redirects, it connects seamlessly through standard classroom, campus, and public Wi-Fi networks.</p>
-        </div>
-        <div class="faq-item">
-          <h4>What is the difference between this unblocked edition and the itch.io version?</h4>
-          <p>The original Crazy Cattle 3D was created by independent developer Anna Mayberry and distributed as an offline downloadable desktop executable on itch.io. This unblocked edition provides an instant in-browser WebGL port enabling players on restricted machines (such as Chromebooks, library PCs, and mobile devices) to enjoy the identical physics experience without needing file extractors or admin rights.</p>
-        </div>
-        <div class="faq-item">
-          <h4>How do I win when the arena circle gets very small?</h4>
-          <p>When the arena boundary compresses to its final radius, avoid sprinting erratically. Drop to low speed, anchor yourself on the exact center of the remaining terrain, and watch the AI bots. Let the remaining bots knock each other out, and deliver a clean side ram to the final surviving rival as they recover from their previous collision.</p>
-        </div>
-
-        <div style="margin-top:2rem;"><a href="/" class="btn primary">Play Crazy Cattle 3D Home Arena</a> <a href="/crazy-cattle-3d-how-to-play" class="btn secondary">How to Play Guide</a> <a href="/crazy-cattle-3d-how-to-win" class="btn secondary">Winning Tactics</a></div>
-      </div>
-    `
+      <main class="game-page unblocked-page">
+        <header class="game-header">
+          <h1>${escapeHtml(unblockedGuide.heading)}</h1>
+          <p class="game-description-header">${escapeHtml(unblockedGuide.intro)}</p>
+          <div class="game-actions">
+            <a href="${officialDownloadUrl}" class="btn primary">Download on itch.io</a>
+            <a href="/crazy-cattle-3d-guide" class="btn secondary">Read the strategy guide</a>
+          </div>
+        </header>
+        <article class="home-strategy-guide">
+          ${unblockedGuide.sections.map(([heading, paragraph]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(paragraph)}</p></section>`).join('')}
+          <p>For a game you can play directly in your browser, see the <a href="/#game">separate browser games on the homepage</a>.</p>
+        </article>
+      </main>`
   });
 
   routesData.set('/crazy-cattle-3d-online', {
@@ -454,6 +444,8 @@ async function runPrerender() {
       <div style="max-width:1200px;margin:0 auto;padding:2rem 1rem;">
         <h1>Privacy Policy</h1>
         <p>This privacy policy explains how cattlecrazy3d.com collects, uses, and safeguards user information when you play browser games on our platform.</p>
+        <h2>Third-party browser games</h2>
+        <p>When you choose to play a game provided by PlayKovo, your browser connects to PlayKovo. It may use cookies or similar technology inside its player and handle gameplay or advertising data under its <a href="https://playkovo.com/privacy">privacy policy</a>.</p>
       </div>
     `
   });

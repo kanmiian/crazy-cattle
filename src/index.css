@@ -2975,3 +2975,54 @@ section[id] {
   }
 }
 
+.browser-games {
+  max-width: 75rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.browser-game-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  margin: 1rem 0;
+}
+
+.browser-game-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+body:has(.browser-game-frame) .floating-bookmark {
+  display: none;
+}
+
+.browser-game-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-inline-start: 1.25rem;
+}
+
+.browser-game-guide {
+  max-width: 70ch;
+  margin: 2rem 0;
+  line-height: 1.65;
+}
+
+.home-strategy-guide {
+  max-width: 76ch;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.65;
+}
+
+.browser-games button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

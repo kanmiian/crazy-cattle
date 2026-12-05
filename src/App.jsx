@@ -1,4 +1,7 @@
-import { officialDownloadAnswer, officialDownloadQuestion, officialDownloadUrl } from './data/crazyCattleRelease.mjs';
+import { officialDownloadUrl, releaseFaq } from './data/crazyCattleRelease.mjs';
+import { browserGames } from './data/browserGames.mjs';
+import { homeGuide } from './data/crazyCattleGuide.mjs';
+import { BrowserArcade, BrowserGamePage } from './components/BrowserGames';
 import React, { useState, useEffect, lazy, Suspense, useCallback, useMemo, useRef } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
 import './index.css'
@@ -807,6 +810,9 @@ const AppContent = () => {
           <Route path="/crazy-cattle-3d-how-to-play" element={<CrazyCattleHowToPlay />} />
           <Route path="/crazy-cattle-3d-how-to-win" element={<CrazyCattleHowToWin />} />
           <Route path="/crazy-cattle-3d-online-free" element={<CrazyCattleOnline />} />
+          {browserGames.map(game => (
+            <Route key={game.path} path={game.path} element={<BrowserGamePage key={game.path} game={game} />} />
+          ))}
           {hotGameRoutePages.map((game) => (
             <Route key={game.path} path={game.path} element={<HotGamePage game={game} />} />
           ))}
@@ -830,9 +836,9 @@ const MainContent = () => {
         <header className="hero">
           <h1>Crazy Cattle 3D</h1>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: '#475569', margin: '0.5rem 0 1rem' }}>Sheep Battle Royale Across Ireland, Iceland &amp; New Zealand</h2>
-          <p className="tagline">A physics-based sheep battle royale. Learn how the three maps play, then get the official desktop release.</p>
+          <p className="tagline">Explore the maps and controls of the desktop sheep battle royale, or play related physics games in your browser.</p>
           <div className="button-group">
-            <a href={officialDownloadUrl} className="btn">Download on itch.io</a>
+            <a href="#game" className="btn">Play browser games</a>
             <Link to="/crazy-cattle-3d-guide" className="btn secondary">Strategy guide</Link>
             <button onClick={() => window.open('https://ko-fi.com/ashing', '_blank')} className="btn kofi">
               <span>☕️</span> Support on Ko-fi
@@ -841,7 +847,9 @@ const MainContent = () => {
         </header>
       </div>
 
-      <section id="game" className="download-section" aria-labelledby="official-release">
+      <BrowserArcade />
+
+      <section className="download-section" aria-labelledby="official-release">
         <h2 id="official-release">Official desktop release</h2>
         <img
           src="/images/crazycattle-preview.webp"
@@ -850,11 +858,23 @@ const MainContent = () => {
           height="480"
           style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }}
         />
-        <details>
-          <summary>{officialDownloadQuestion}</summary>
-          <p>{officialDownloadAnswer}</p>
-        </details>
+        <p><a href={officialDownloadUrl}>Download Crazy Cattle 3D on itch.io</a></p>
       </section>
+
+      <article className="home-strategy-guide">
+        {homeGuide.map(([heading, paragraphs]) => (
+          <section key={heading}>
+            <h2>{heading}</h2>
+            {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          </section>
+        ))}
+        <section>
+          <h2>Frequently asked questions</h2>
+          {releaseFaq.map(({ q, a }) => (
+            <details key={q}><summary>{q}</summary><p>{a}</p></details>
+          ))}
+        </section>
+      </article>
 
       <section className="hub-quick-features" style={{ maxWidth: '1200px', margin: '1.5rem auto 2.5rem', padding: '0 1rem' }}>
         <h2>Game guides and downloads</h2>

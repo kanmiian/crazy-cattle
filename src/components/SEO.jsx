@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { findHotGameByPath } from '../data/gameRegistry';
+import { browserGames } from '../data/browserGames.mjs';
+import { unblockedGuide } from '../data/crazyCattleRelease.mjs';
 
 const SEO = ({ title, description, keywords }) => {
   const location = useLocation();
@@ -8,6 +10,15 @@ const SEO = ({ title, description, keywords }) => {
 
   // 根据路径返回对应的 SEO 配置
   const getSEOConfig = () => {
+    const browserGame = browserGames.find(game => game.path === location.pathname);
+    if (browserGame) {
+      return {
+        title: browserGame.title,
+        description: browserGame.description,
+        canonical: `${baseUrl}${browserGame.path}`
+      };
+    }
+
     const hotGameConfig = findHotGameByPath(location.pathname);
     if (hotGameConfig) {
       return {
@@ -29,9 +40,8 @@ const SEO = ({ title, description, keywords }) => {
         };
       case '/crazy-cattle-3d-unblocked':
         return {
-          title: 'Crazy Cattle 3D Unblocked - Play Free at School & Work (2026)',
-          description: 'Play Crazy Cattle 3D unblocked online for free! Enjoy the physics battle royale on school Chromebooks and restricted networks without downloads or installation.',
-          keywords: 'Crazy Cattle 3D Unblocked, Crazy Cattle Unblocked, Crazy Cattle 3D at school, crazy cattle unblocked 76, crazy cattle unblocked 66, physics battle royale unblocked',
+          title: unblockedGuide.title,
+          description: unblockedGuide.description,
           canonical: `${baseUrl}/crazy-cattle-3d-unblocked`
         };
       case '/crazy-cattle-3d-online':
