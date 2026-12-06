@@ -43,14 +43,14 @@ const CattleCrazy3D = () => {
     <div className="game-page cattle-crazy-page">
       <SEO
         title="Cattle Crazy 3D – Same Game as Crazy Cattle 3D"
-        description="Wondering if Cattle Crazy 3D is different from Crazy Cattle 3D? Both refer to the identical physics battle royale by creator Anna Mayberry. Learn more and play free online."
-        keywords="Cattle Crazy 3D, Cattle Crazy, same game as crazy cattle 3d, cattle crazy domain guide, anna mayberry sheep game"
+        description="Wondering if Cattle Crazy 3D is different from Crazy Cattle 3D? Both refer to the same desktop sheep battle royale on itch.io, plus maps and browser physics games."
+        keywords="Cattle Crazy 3D, Cattle Crazy, same game as crazy cattle 3d, cattle crazy domain guide"
       />
 
       <div className="game-header">
         <h1>🐄 Cattle Crazy 3D – Same Game as Crazy Cattle 3D</h1>
         <p className="game-description-header">
-          Did you search for <strong>Cattle Crazy 3D</strong> instead of Crazy Cattle 3D? You're in the right place! Both names refer to the exact same viral physics-based sheep battle royale created by indie developer Anna Mayberry. Play free in your browser or head over to our official <Link to="/" style={{ color: '#2563eb', fontWeight: 700 }}>Crazy Cattle 3D Homepage</Link>.
+          Did you search for <strong>Cattle Crazy 3D</strong> instead of Crazy Cattle 3D? You're in the right place! Both names refer to the same desktop physics-based sheep battle royale published on itch.io. Visit our <Link to="/" style={{ color: '#2563eb', fontWeight: 700 }}>Crazy Cattle 3D Homepage</Link> for maps, controls, official download links, and credited browser physics games.
         </p>
         <div className="game-actions">
           <Link to="/" className="btn primary">

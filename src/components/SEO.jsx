@@ -33,9 +33,9 @@ const SEO = ({ title, description, keywords }) => {
     switch (location.pathname) {
       case '/':
         return {
-          title: 'Crazy Cattle 3D – Play Free Online, All 3 Maps & Controls',
-          description: 'Play free online: Crazy Cattle 3D is a browser physics battle royale across Ireland, Iceland, and New Zealand with responsive controls and zero downloads.',
-          keywords: 'Crazy Cattle 3D, Play Crazy Cattle 3D, Sheep Battle Royale, Crazy Cattle Online, Ireland Iceland New Zealand maps, physics browser game',
+          title: 'Crazy Cattle 3D: Desktop Download & Browser Physics Games',
+          description: 'Crazy Cattle 3D is a desktop sheep battle royale from the creator on itch.io. Play five credited browser physics games free, plus maps, controls and FAQ.',
+          keywords: 'Crazy Cattle 3D, Crazy Cattle 3D download, Sheep Battle Royale, Ireland Iceland New Zealand maps, browser physics games',
           canonical: `${baseUrl}/`
         };
       case '/crazy-cattle-3d-unblocked':
@@ -46,16 +46,16 @@ const SEO = ({ title, description, keywords }) => {
         };
       case '/crazy-cattle-3d-online':
         return {
-          title: 'Crazy Cattle 3D Online – Play in Browser, No Download',
-          description: 'Play Crazy Cattle 3D online directly in your browser with no download required. Experience 60 FPS WebGL sheep battle royale combat across 3 massive terrains.',
-          keywords: 'Crazy Cattle 3D Online, Play in Browser No Download, Crazy Cattle WebGL, browser battle royale, sheep physics online',
+          title: 'Crazy Cattle 3D Online Guide – Official Desktop Release & Browser Games',
+          description: 'Crazy Cattle 3D is a desktop release on itch.io. See how to download the official build or play five credited browser physics games free.',
+          keywords: 'Crazy Cattle 3D Online, Crazy Cattle 3D desktop release, browser physics games, sheep battle royale',
           canonical: `${baseUrl}/crazy-cattle-3d-online`
         };
       case '/crazy-cattle-3d-download':
         return {
-          title: 'Crazy Cattle 3D Download – PC, Mobile & Web Version Guide',
-          description: 'Looking to download Crazy Cattle 3D for PC? Find the official itch.io desktop release by indie creator Anna Mayberry, system requirements, and instant browser play alternatives.',
-          keywords: 'Crazy Cattle 3D Download, Crazy Cattle 3D PC download, Crazy Cattle itch.io, Anna Mayberry Crazy Cattle, Crazy Cattle desktop version, play without downloading',
+          title: 'Crazy Cattle 3D Download – Official itch.io Desktop Release Guide',
+          description: 'Looking to download Crazy Cattle 3D for PC? Find the official itch.io desktop release, system requirements, and five credited browser physics games.',
+          keywords: 'Crazy Cattle 3D Download, Crazy Cattle 3D PC download, Crazy Cattle itch.io, Crazy Cattle desktop version',
           canonical: `${baseUrl}/crazy-cattle-3d-download`
         };
       case '/crazy-cattle-3d-guide':
@@ -68,8 +68,8 @@ const SEO = ({ title, description, keywords }) => {
       case '/cattle-crazy-3d':
         return {
           title: 'Cattle Crazy 3D – Same Game as Crazy Cattle 3D',
-          description: 'Wondering if Cattle Crazy 3D is different from Crazy Cattle 3D? Both refer to the identical physics battle royale by creator Anna Mayberry. Learn more and play free online.',
-          keywords: 'Cattle Crazy 3D, Cattle Crazy, same game as crazy cattle 3d, cattle crazy domain guide, anna mayberry sheep game',
+          description: 'Wondering if Cattle Crazy 3D is different from Crazy Cattle 3D? Both refer to the same desktop sheep battle royale on itch.io, plus maps and browser physics games.',
+          keywords: 'Cattle Crazy 3D, Cattle Crazy, same game as crazy cattle 3d, cattle crazy domain guide',
           canonical: `${baseUrl}/cattle-crazy-3d`
         };
       case '/crazy-cattle-3d-how-to-play':
@@ -88,9 +88,9 @@ const SEO = ({ title, description, keywords }) => {
         };
       case '/crazy-cattle-3d-online-free':
         return {
-          title: 'Crazy Cattle 3D Online Free - Play In Browser (2026)',
-          description: 'Play Crazy Cattle 3D online free directly in your browser. Fast WebGL loading, zero downloads, and responsive physics battle royale action.',
-          keywords: 'Crazy Cattle 3D online free, play crazy cattle free, crazy cattle browser game, crazy cattle unblocked',
+          title: 'Crazy Cattle 3D Online Free – Desktop Release & Browser Physics Games',
+          description: 'Crazy Cattle 3D is a free desktop download on itch.io. Explore the official release guide or play five credited browser physics games free.',
+          keywords: 'Crazy Cattle 3D online free, crazy cattle free download, browser physics games',
           canonical: `${baseUrl}/crazy-cattle-3d-online`
         };
       case '/about':

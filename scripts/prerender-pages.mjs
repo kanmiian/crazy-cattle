@@ -128,8 +128,8 @@ async function runPrerender() {
 
   // 1. 首页
   routesData.set('/', {
-    title: 'Crazy Cattle 3D – Play Free Online, All 3 Maps & Controls',
-    description: 'Play free online: Crazy Cattle 3D is a browser physics battle royale across Ireland, Iceland, and New Zealand with responsive controls and zero downloads.',
+    title: 'Crazy Cattle 3D: Desktop Download & Browser Physics Games',
+    description: 'Crazy Cattle 3D is a desktop sheep battle royale from the creator on itch.io. Play five credited browser physics games free, plus maps, controls and FAQ.',
     canonical: `${BASE_URL}/`,
     h1: 'Crazy Cattle 3D',
     extraSchema: [faqSchema(releaseFaq), ...browserGames.map(browserGameSchema)],
@@ -230,45 +230,43 @@ async function runPrerender() {
   });
 
   routesData.set('/crazy-cattle-3d-online', {
-    title: 'Crazy Cattle 3D Online – Play in Browser, No Download',
-    description: 'Play Crazy Cattle 3D online directly in your browser with no download required. Experience 60 FPS WebGL sheep battle royale combat across 3 massive terrains.',
+    title: 'Crazy Cattle 3D Online Guide – Official Desktop Release & Browser Games',
+    description: 'Crazy Cattle 3D is a desktop release on itch.io. See how to download the official build or play five credited browser physics games free.',
     canonical: `${BASE_URL}/crazy-cattle-3d-online`,
     contentHtml: `
       <div class="game-page online-page" style="max-width:1200px;margin:0 auto;padding:2rem 1rem;">
-        <h1>🌐 Crazy Cattle 3D Online – Play in Browser, No Download</h1>
-        <p>Play Crazy Cattle 3D online without downloading executable files. Experience real-time ragdoll physics, momentum downhill strikes, and intense last-animal-standing competition on modern browsers.</p>
-        <h2>Instant WebGL Browser Performance</h2>
-        <p>Our online portal compiles the physics calculations client-side into your browser memory, offering responsive 60 FPS sheep collisions with zero netcode latency.</p>
-        <p><a href="/" class="btn primary">Launch Online Game</a> <a href="/crazy-cattle-3d-guide" class="btn secondary">View Strategy Guide</a></p>
+        <h1>🌐 Crazy Cattle 3D Online Guide – Desktop Release &amp; Browser Games</h1>
+        <p>The original Crazy Cattle 3D is a standalone desktop download published on itch.io for Windows, macOS, and Linux. If you want to play directly in your browser, you can try the five credited browser physics games on our homepage.</p>
+        <p><a href="${officialDownloadUrl}" class="btn primary" target="_blank" rel="noopener noreferrer">Download Official Desktop Build</a> <a href="/#game" class="btn secondary">Play Browser Physics Games</a></p>
       </div>
     `
   });
 
   routesData.set('/crazy-cattle-3d-online-free', {
-    title: 'Crazy Cattle 3D Online Free - Instant Browser Play',
-    description: 'Play Crazy Cattle 3D online free in your browser with zero installation. Experience full physics sheep combat across all 3 maps.',
+    title: 'Crazy Cattle 3D Online Free – Desktop Release & Browser Physics Games',
+    description: 'Crazy Cattle 3D is a free desktop download on itch.io. Explore the official release guide or play five credited browser physics games free.',
     canonical: `${BASE_URL}/crazy-cattle-3d-online`,
     contentHtml: `
       <div class="game-page online-page" style="max-width:1200px;margin:0 auto;padding:2rem 1rem;">
-        <h1>🌐 Crazy Cattle 3D Online Free</h1>
-        <p>Instant free browser access to Crazy Cattle 3D. Play with full WebGL 60 FPS performance without downloading files.</p>
-        <p><a href="/" class="btn primary">Play Free Online Now</a> <a href="/crazy-cattle-3d-guide" class="btn secondary">Strategy Guide</a></p>
+        <h1>🌐 Crazy Cattle 3D Online Free – Desktop Release &amp; Browser Games</h1>
+        <p>Crazy Cattle 3D is available as a free desktop download on itch.io. For instant browser play, explore our five credited browser physics games on the homepage.</p>
+        <p><a href="/#game" class="btn primary">Play Browser Physics Games</a> <a href="/crazy-cattle-3d-guide" class="btn secondary">Strategy Guide</a></p>
       </div>
     `
   });
 
   routesData.set('/crazy-cattle-3d-download', {
-    title: 'Crazy Cattle 3D Download – PC, Mobile & Web Version Guide',
-    description: 'Looking to download Crazy Cattle 3D for PC? Find the official itch.io desktop release by indie creator Anna Mayberry, system requirements, and instant browser play alternatives.',
+    title: 'Crazy Cattle 3D Download – Official itch.io Desktop Release Guide',
+    description: 'Looking to download Crazy Cattle 3D for PC? Find the official itch.io desktop release, system requirements, and five credited browser physics games.',
     canonical: `${BASE_URL}/crazy-cattle-3d-download`,
     contentHtml: `
       <div class="game-page download-page" style="max-width:1200px;margin:0 auto;padding:2rem 1rem;">
-        <h1>⬇️ Crazy Cattle 3D Download – PC, Mobile &amp; Web Guide</h1>
-        <p>Looking for an offline version of Crazy Cattle 3D? We provide honest directions to the official standalone desktop release created by independent game developer Anna Mayberry on itch.io.</p>
+        <h1>⬇️ Crazy Cattle 3D Download – Official Desktop Release Guide</h1>
+        <p>Looking for the official desktop release of Crazy Cattle 3D? We provide transparent directions to the standalone release on itch.io, plus five credited browser physics games you can play free.</p>
         <div style="background:#f0fdf4;border-left:4px solid #16a34a;padding:16px;margin:1.5rem 0;">
-          <strong>Official Source:</strong> The genuine Crazy Cattle 3D desktop files are published on <a href="https://annamayberry.itch.io/crazy-cattle-3d" target="_blank" rel="noopener noreferrer">Anna Mayberry's itch.io page</a>. We do not distribute pirated or modified installers.
+          <strong>Official Source:</strong> The genuine Crazy Cattle 3D desktop files are published on <a href="${officialDownloadUrl}" target="_blank" rel="noopener noreferrer">the creator's itch.io page</a>. We do not distribute pirated or modified installers.
         </div>
-        <p><a href="/" class="btn primary">Play Free Online Without Downloading</a></p>
+        <p><a href="/#game" class="btn primary">Explore Browser Physics Games</a></p>
       </div>
     `
   });
@@ -296,17 +294,17 @@ async function runPrerender() {
 
   routesData.set('/cattle-crazy-3d', {
     title: 'Cattle Crazy 3D – Same Game as Crazy Cattle 3D',
-    description: 'Wondering if Cattle Crazy 3D is different from Crazy Cattle 3D? Both refer to the identical physics battle royale by creator Anna Mayberry. Learn more and play free online.',
+    description: 'Wondering if Cattle Crazy 3D is different from Crazy Cattle 3D? Both refer to the same desktop sheep battle royale on itch.io, plus maps and browser physics games.',
     canonical: `${BASE_URL}/cattle-crazy-3d`,
     contentHtml: `
       <div class="game-page cattle-crazy-page" style="max-width:1200px;margin:0 auto;padding:2rem 1rem;">
         <h1>🐄 Cattle Crazy 3D – Same Game as Crazy Cattle 3D</h1>
-        <p>Searching for "Cattle Crazy 3D" instead of "Crazy Cattle 3D"? Both terms refer to the exact same viral physics sheep battle royale game created by indie developer Anna Mayberry. There is no separate or altered game under this name—it is simply a natural spelling variant of the original title.</p>
+        <p>Searching for "Cattle Crazy 3D" instead of "Crazy Cattle 3D"? Both terms refer to the same desktop physics sheep battle royale published on itch.io. There is no separate or altered game under this name—it is simply a natural spelling variant of the original title.</p>
         <h2>Same Physics, Same Maps, Same Chaotic Action</h2>
-        <p>Whether you typed Cattle Crazy or Crazy Cattle, you get the identical momentum mechanics across all 3 maps: Ireland's rolling slopes, Iceland's volcanic cliffs, and New Zealand's alpine ridges. You can jump directly into the full arena right on our main homepage.</p>
-        <div style="margin:1.5rem 0;"><a href="/" class="btn primary">Play Crazy Cattle 3D on Homepage &rarr;</a></div>
+        <p>Whether you typed Cattle Crazy or Crazy Cattle, the game features momentum mechanics across all 3 maps: Ireland's rolling slopes, Iceland's volcanic cliffs, and New Zealand's alpine ridges. Visit the homepage for the official itch.io desktop link, guides, and five credited browser physics games.</p>
+        <div style="margin:1.5rem 0;"><a href="/" class="btn primary">Visit Crazy Cattle 3D Homepage &rarr;</a></div>
         <h2>Domain Transparency Notice</h2>
-        <p><strong>cattlecrazy3d.com</strong> is an independent fan community providing fast browser play and comprehensive walkthroughs. Original developer attribution belongs to Anna Mayberry on itch.io.</p>
+        <p><strong>cattlecrazy3d.com</strong> is an independent fan guide providing maps, controls, official download links, and credited browser physics games.</p>
       </div>
     `
   });

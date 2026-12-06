@@ -6,27 +6,27 @@ const CrazyCattleDownload = () => {
   return (
     <div className="game-page download-page">
       <SEO
-        title="Crazy Cattle 3D Download – PC, Mobile & Web Version Guide"
-        description="Looking to download Crazy Cattle 3D for PC? Find the official itch.io desktop release by indie creator Anna Mayberry, system requirements, and instant browser alternatives."
-        keywords="Crazy Cattle 3D Download, Crazy Cattle 3D PC download, Crazy Cattle itch.io, Anna Mayberry Crazy Cattle, Crazy Cattle desktop version, play without downloading"
+        title="Crazy Cattle 3D Download – Official itch.io Desktop Release Guide"
+        description="Looking to download Crazy Cattle 3D for PC? Find the official itch.io desktop release, system requirements, and five credited browser physics games."
+        keywords="Crazy Cattle 3D Download, Crazy Cattle 3D PC download, Crazy Cattle itch.io, Crazy Cattle desktop version"
       />
 
       <div className="game-header">
-        <h1>⬇️ Crazy Cattle 3D Download – PC, Mobile &amp; Web Guide</h1>
+        <h1>⬇️ Crazy Cattle 3D Download – Official Desktop Release Guide</h1>
         <p className="game-description-header">
-          Looking to download <strong>Crazy Cattle 3D</strong> for offline play? We provide transparent guidance on finding the official desktop release directly from indie creator Anna Mayberry on itch.io, along with instant no-download online alternatives right here.
+          Looking to download <strong>Crazy Cattle 3D</strong> for desktop play? We provide transparent guidance on finding the official desktop release on itch.io, along with five credited browser physics games you can play free on our homepage.
         </p>
         <div className="game-actions">
           <a
-            href="https://annamayberry.itch.io/crazy-cattle-3d"
+            href="https://4nn4t4t.itch.io/crazycattle3d"
             target="_blank"
             rel="noopener noreferrer"
             className="btn primary"
           >
             <span>🔗</span> Visit Official itch.io Download Page
           </a>
-          <Link to="/" className="btn secondary">
-            <span>🎮</span> Play Online Free (No Download)
+          <Link to="/#game" className="btn secondary">
+            <span>🎮</span> Play Browser Physics Games
           </Link>
         </div>
       </div>

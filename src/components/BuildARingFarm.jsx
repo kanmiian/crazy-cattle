@@ -257,7 +257,7 @@ const BuildARingFarm = () => {
             🐄 Looking for More Casual Fun? Play Crazy Cattle 3D!
           </h3>
           <p style={{ margin: '0 0 12px 0', fontSize: '0.95rem', color: '#1e3a8a' }}>
-            Take a break from circular farming and experience the wildly popular <strong><Link to="/" style={{ color: '#2563eb', fontWeight: 700 }}>Crazy Cattle 3D</Link></strong> physics battle royale! Play online directly in your browser with zero downloads.
+            Take a break from circular farming and check out our <strong><Link to="/" style={{ color: '#2563eb', fontWeight: 700 }}>Crazy Cattle 3D</Link></strong> guide and browser physics games collection!
           </p>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link to="/crazy-cattle-3d-unblocked" className="btn primary" style={{ padding: '6px 14px', fontSize: '0.85rem' }}>
