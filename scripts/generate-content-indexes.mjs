@@ -24,8 +24,7 @@ const sitemapEntries = [
   ...staticSitemap.map((entry) => ({ content: { path: entry.path, indexing: entry } })),
   ...browserGames.map(({ path, publishedOn = '2026-12-05' }, index) => ({
     content: { path, indexing: { order: 100 + index, lastmod: publishedOn, changefreq: 'monthly', priority: 0.6 } }
-  })),
-  ...games
+  }))
 ].sort(sortByOrder('indexing'));
 
 const sitemap = [
@@ -50,12 +49,12 @@ const shortSuffix = await readSiteFragment('llms-short-suffix.md');
 const fullPrefix = await readSiteFragment('llms-full-prefix.md');
 const fullSuffix = await readSiteFragment('llms-full-suffix.md');
 
-const shortGameLinks = llmsGames
-  .map(({ content }) => `- [${content.title}](${BASE_URL}${content.path}): ${content.llms.description}`)
+const shortGameLinks = browserGames
+  .map((game) => `- [${game.name}](${BASE_URL}${game.path}): ${game.description}`)
   .join('\n');
 
-const fullGameSections = llmsGames
-  .map(({ content }) => `## ${content.title}\n${content.llms.fullSummary}`)
+const fullGameSections = browserGames
+  .map((game) => `## ${game.name}\n${game.description}\n\nURL: ${BASE_URL}${game.path}\nDeveloper: ${game.developer}`)
   .join('\n\n');
 
 await Promise.all([
@@ -65,4 +64,4 @@ await Promise.all([
 ]);
 
 console.log(`Generated sitemap.xml with ${sitemapEntries.length} URLs.`);
-console.log(`Generated llms.txt and llms-full.txt with ${llmsGames.length} game entries.`);
+console.log(`Generated llms.txt and llms-full.txt with ${browserGames.length} browser game entries.`);

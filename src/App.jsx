@@ -6,22 +6,7 @@ import React, { useState, useEffect, lazy, Suspense, useCallback, useMemo, useRe
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
 import './index.css'
 import SEO from './components/SEO'
-import CheeseChompers from './components/CheeseChompers'
-import DoodleBaseball from './components/DoodleBaseball'
-import CrazyChicken from './components/CrazyChicken'
-import ItalianBrainrot from './components/ItalianBrainrot'
-import ItalianBrainrotClicker2 from './components/ItalianBrainrotClicker2'
-import NutsAndBolts from './components/NutsAndBolts'
-import CrazyMouseBattle from './components/CrazyMouseBattle'
-import ColdplayCanoodle from './components/ColdplayCanoodle'
-import ChiikawaPuzzle from './components/ChiikawaPuzzle'
-import StealABrainrot from './components/StealABrainrot'
-import LoveMoney from './components/LoveMoney'
-import CluesBySam from './components/CluesBySam'
 import CrazyCattle3DMobile from './components/CrazyCattle3DMobile'
-import BuildARingFarm from './components/BuildARingFarm'
-import HotGamePage from './components/HotGamePage'
-import { hotGameRoutePages, hotGameUpdates } from './data/gameRegistry'
 
 // 懒加载组件
 const Content = lazy(() => import('./components/Content'))
@@ -344,263 +329,18 @@ const Navigation = () => {
               <span className="game-icon">🏆</span>
               <span className="game-name">How to Win (Pro Meta)</span>
             </Link>
-            <div style={{ padding: '10px 12px 6px', fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>More Trending Games</div>
-            <Link
-              to="/krillion"
-              className={`game-link ${currentPath === '/krillion' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🌊</span>
-              <span className="game-name">Krillion (Noillirk)</span>
-            </Link>
-            <Link
-              to="/krillion-unlimited"
-              className={`game-link ${currentPath === '/krillion-unlimited' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">♾️</span>
-              <span className="game-name">Krillion Unlimited</span>
-            </Link>
-            <Link
-              to="/merge-clash"
-              className={`game-link ${currentPath === '/merge-clash' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🧬</span>
-              <span className="game-name">Merge Clash</span>
-            </Link>
-            <Link
-              to="/catch-n-merge"
-              className={`game-link ${currentPath === '/catch-n-merge' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🧪</span>
-              <span className="game-name">Catch'N'Merge</span>
-            </Link>
-            <Link
-              to="/fishing-anomaly"
-              className={`game-link ${currentPath === '/fishing-anomaly' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🎣</span>
-              <span className="game-name">Fishing Anomaly</span>
-            </Link>
-            <Link
-              to="/brick-bounce-idle"
-              className={`game-link ${currentPath === '/brick-bounce-idle' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🧱</span>
-              <span className="game-name">Brick Bounce Idle</span>
-            </Link>
-            <Link
-              to="/iron-legion"
-              className={`game-link ${currentPath === '/iron-legion' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">⚔️</span>
-              <span className="game-name">Iron Legion</span>
-            </Link>
-            <Link
-              to="/merge-team-tactics"
-              className={`game-link ${currentPath === '/merge-team-tactics' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🧩</span>
-              <span className="game-name">Merge Team Tactics</span>
-            </Link>
-            <Link
-              to="/runic-rampage"
-              className={`game-link ${currentPath === '/runic-rampage' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🪓</span>
-              <span className="game-name">Runic Rampage</span>
-            </Link>
-            <Link
-              to="/army-base-of-america"
-              className={`game-link ${currentPath === '/army-base-of-america' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🎖️</span>
-              <span className="game-name">Army Base Of America</span>
-            </Link>
-            <Link
-              to="/steal-beanstalk-for-brainrots"
-              className={`game-link ${currentPath === '/steal-beanstalk-for-brainrots' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🌱</span>
-              <span className="game-name">Steal Beanstalk for Brainrots</span>
-            </Link>
-            <Link
-              to="/cars-arena"
-              className={`game-link ${currentPath === '/cars-arena' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🏎️</span>
-              <span className="game-name">Cars Arena</span>
-            </Link>
-            <Link
-              to="/goal-gang"
-              className={`game-link ${currentPath === '/goal-gang' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">⚽</span>
-              <span className="game-name">Goal Gang</span>
-            </Link>
-            <Link
-              to="/imagine-island"
-              className={`game-link ${currentPath === '/imagine-island' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🏝️</span>
-              <span className="game-name">Imagine Island</span>
-            </Link>
-            <Link
-              to="/build-a-ring-farm"
-              className={`game-link ${currentPath === '/build-a-ring-farm' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🌾</span>
-              <span className="game-name">Build A Ring Farm</span>
-            </Link>
-            <Link
-              to="/emoji-guess-master"
-              className={`game-link ${currentPath === '/emoji-guess-master' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">😀</span>
-              <span className="game-name">Emoji Guess Master</span>
-            </Link>
-            <Link
-              to="/dino-world"
-              className={`game-link ${currentPath === '/dino-world' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🦖</span>
-              <span className="game-name">Dino World</span>
-            </Link>
-            <Link
-              to="/captain-blast"
-              className={`game-link ${currentPath === '/captain-blast' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">💥</span>
-              <span className="game-name">Captain Blast</span>
-            </Link>
-            <Link
-              to="/crazy-cattle-3d-mobile" 
-              className={`game-link ${currentPath === '/crazy-cattle-3d-mobile' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🐄</span>
-              <span className="game-name">Crazy Cattle 3D Mobile</span>
-            </Link>
-            <Link 
-              to="/clues-by-sam" 
-              className={`game-link ${currentPath === '/clues-by-sam' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🔍</span>
-              <span className="game-name">Clues by Sam</span>
-            </Link>
-            <Link 
-              to="/crazy-cattle-3d-how-to-play" 
-              className={`game-link ${currentPath === '/crazy-cattle-3d-how-to-play' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🎮</span>
-              <span className="game-name">How to Play</span>
-            </Link>
-            <Link 
-              to="/crazy-cattle-3d-how-to-win" 
-              className={`game-link ${currentPath === '/crazy-cattle-3d-how-to-win' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🏆</span>
-              <span className="game-name">How to Win</span>
-            </Link>
-            <Link 
-              to="/steal-a-brainrot" 
-              className={`game-link ${currentPath === '/steal-a-brainrot' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🧠</span>
-              <span className="game-name">Steal a Brainrot</span>
-            </Link>
-            <Link 
-              to="/cheese-chompers" 
-              className={`game-link ${currentPath === '/cheese-chompers' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🧀</span>
-              <span className="game-name">Cheese Chompers</span>
-            </Link>
-            <Link 
-              to="/doodle-baseball" 
-              className={`game-link ${currentPath === '/doodle-baseball' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">⚾</span>
-              <span className="game-name">Doodle Baseball</span>
-            </Link>
-            <Link 
-              to="/crazy-chicken" 
-              className={`game-link ${currentPath === '/crazy-chicken' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🐔</span>
-              <span className="game-name">Crazy Chicken 3D</span>
-            </Link>
-            <Link 
-              to="/crazy-mouse-battle" 
-              className={`game-link ${currentPath === '/crazy-mouse-battle' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🐭</span>
-              <span className="game-name">Crazy Mouse Battle</span>
-            </Link>
-            <Link 
-              to="/italian-brainrot" 
-              className={`game-link ${currentPath === '/italian-brainrot' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🇮🇹</span>
-              <span className="game-name">Italian Brainrot</span>
-            </Link>
-            <Link 
-              to="/italian-brainrot-clicker-2" 
-              className={`game-link ${currentPath === '/italian-brainrot-clicker-2' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🇮🇹</span>
-              <span className="game-name">Italian Brainrot Clicker 2</span>
-            </Link>
-            <Link 
-              to="/nuts-and-bolts" 
-              className={`game-link ${currentPath === '/nuts-and-bolts' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🔩</span>
-              <span className="game-name">Nuts and Bolts</span>
-            </Link>
-            <Link 
-              to="/coldplay-canoodle" 
-              className={`game-link ${currentPath === '/coldplay-canoodle' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">💋</span>
-              <span className="game-name">Coldplay Canoodle</span>
-            </Link>
-            <Link 
-              to="/chiikawa-puzzle" 
-              className={`game-link ${currentPath === '/chiikawa-puzzle' ? 'active' : ''}`}
-              onClick={() => setIsGameDrawerOpen(false)}
-            >
-              <span className="game-icon">🧩</span>
-              <span className="game-name">Chiikawa Puzzle</span>
-            </Link>
+            <div style={{ padding: '10px 12px 6px', fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Browser Physics Games</div>
+            {browserGames.map((game) => (
+              <Link
+                key={game.path}
+                to={game.path}
+                className={`game-link ${currentPath === game.path ? 'active' : ''}`}
+                onClick={() => setIsGameDrawerOpen(false)}
+              >
+                <span className="game-icon">🕹️</span>
+                <span className="game-name">{game.name}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </div>
@@ -617,36 +357,15 @@ const Navigation = () => {
             <button onClick={() => scrollToSection('requirements')} className="mobile-nav-link">⚙️ Requirements</button>
           </div>
           <div className="mobile-games-links">
-            <Link to="/merge-clash" className="mobile-nav-link">🧬 Merge Clash</Link>
-            <Link to="/catch-n-merge" className="mobile-nav-link">🧪 Catch'N'Merge</Link>
-            <Link to="/fishing-anomaly" className="mobile-nav-link">🎣 Fishing Anomaly</Link>
-            <Link to="/brick-bounce-idle" className="mobile-nav-link">🧱 Brick Bounce Idle</Link>
-            <Link to="/iron-legion" className="mobile-nav-link">⚔️ Iron Legion</Link>
-            <Link to="/merge-team-tactics" className="mobile-nav-link">🧩 Merge Team Tactics</Link>
-            <Link to="/runic-rampage" className="mobile-nav-link">🪓 Runic Rampage</Link>
-            <Link to="/army-base-of-america" className="mobile-nav-link">🎖️ Army Base Of America</Link>
-            <Link to="/steal-beanstalk-for-brainrots" className="mobile-nav-link">🌱 Steal Beanstalk for Brainrots</Link>
-            <Link to="/cars-arena" className="mobile-nav-link">🏎️ Cars Arena</Link>
-            <Link to="/goal-gang" className="mobile-nav-link">⚽ Goal Gang</Link>
-            <Link to="/imagine-island" className="mobile-nav-link">🏝️ Imagine Island</Link>
-            <Link to="/build-a-ring-farm" className="mobile-nav-link">🌾 Build A Ring Farm</Link>
-            <Link to="/emoji-guess-master" className="mobile-nav-link">😀 Emoji Guess Master</Link>
-            <Link to="/dino-world" className="mobile-nav-link">🦖 Dino World</Link>
-            <Link to="/captain-blast" className="mobile-nav-link">💥 Captain Blast</Link>
-            <Link to="/crazy-cattle-3d-mobile" className="mobile-nav-link">🐄 Crazy Cattle 3D Mobile</Link>
-            <Link to="/clues-by-sam" className="mobile-nav-link">🔍 Clues by Sam</Link>
-            <Link to="/crazy-cattle-3d-how-to-play" className="mobile-nav-link">🎮 How to Play</Link>
-            <Link to="/crazy-cattle-3d-how-to-win" className="mobile-nav-link">🏆 How to Win</Link>
-            <Link to="/steal-a-brainrot" className="mobile-nav-link">🧠 Steal a Brainrot</Link>
-            <Link to="/cheese-chompers" className="mobile-nav-link">🧀 Cheese Chompers</Link>
-            <Link to="/doodle-baseball" className="mobile-nav-link">⚾ Doodle Baseball</Link>
-            <Link to="/crazy-chicken" className="mobile-nav-link">🐔 Crazy Chicken 3D</Link>
-            <Link to="/crazy-mouse-battle" className="mobile-nav-link">🐭 Crazy Mouse Battle</Link>
-            <Link to="/italian-brainrot" className="mobile-nav-link">🇮🇹 Italian Brainrot</Link>
-            <Link to="/italian-brainrot-clicker-2" className="mobile-nav-link">🇮🇹 Italian Brainrot Clicker 2</Link>
-            <Link to="/nuts-and-bolts" className="mobile-nav-link">🔩 Nuts and Bolts</Link>
-            <Link to="/coldplay-canoodle" className="mobile-nav-link">💋 Coldplay Canoodle</Link>
-            <Link to="/chiikawa-puzzle" className="mobile-nav-link">🧩 Chiikawa Puzzle</Link>
+            <Link to="/crazy-cattle-3d-guide" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>📖 Strategy Guide</Link>
+            <Link to="/crazy-cattle-3d-how-to-play" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>🎮 How to Play</Link>
+            <Link to="/crazy-cattle-3d-how-to-win" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>🏆 How to Win</Link>
+            <Link to="/crazy-cattle-3d-mobile" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>🐄 Crazy Cattle 3D Mobile</Link>
+            {browserGames.map((game) => (
+              <Link key={game.path} to={game.path} className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
+                🕹️ {game.name}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
@@ -703,8 +422,6 @@ const Footer = () => {
           <div className="footer-links">
             <Link to="/about" className="footer-link">About (Attribution)</Link>
             <Link to="/faq" className="footer-link">FAQ &amp; Unblocked</Link>
-            <Link to="/krillion" className="footer-link">🌊 Krillion (Daily Dive Guide)</Link>
-            <Link to="/krillion-unlimited" className="footer-link">♾️ Krillion Unlimited (Practice)</Link>
             <Link to="/contact" className="footer-link">Contact Support</Link>
             <Link to="/privacy-policy" className="footer-link">Privacy Policy</Link>
             <Link to="/terms-of-service" className="footer-link">Terms of Service</Link>
@@ -788,20 +505,7 @@ const AppContent = () => {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
-          <Route path="/cheese-chompers" element={<CheeseChompers />} />
-          <Route path="/doodle-baseball" element={<DoodleBaseball />} />
-          <Route path="/crazy-chicken" element={<CrazyChicken />} />
-          <Route path="/crazy-mouse-battle" element={<CrazyMouseBattle />} />
-          <Route path="/italian-brainrot" element={<ItalianBrainrot />} />
-          <Route path="/italian-brainrot-clicker-2" element={<ItalianBrainrotClicker2 />} />
-          <Route path="/nuts-and-bolts" element={<NutsAndBolts />} />
-          <Route path="/coldplay-canoodle" element={<ColdplayCanoodle />} />
-          <Route path="/chiikawa-puzzle" element={<ChiikawaPuzzle />} />
-          <Route path="/steal-a-brainrot" element={<StealABrainrot />} />
-          <Route path="/lovemoney" element={<LoveMoney />} />
-          <Route path="/clues-by-sam" element={<CluesBySam />} />
           <Route path="/crazy-cattle-3d-mobile" element={<CrazyCattle3DMobile />} />
-          <Route path="/build-a-ring-farm" element={<BuildARingFarm />} />
           <Route path="/crazy-cattle-3d-unblocked" element={<CrazyCattleUnblocked />} />
           <Route path="/crazy-cattle-3d-online" element={<CrazyCattleOnline />} />
           <Route path="/crazy-cattle-3d-download" element={<CrazyCattleDownload />} />
@@ -812,9 +516,6 @@ const AppContent = () => {
           <Route path="/crazy-cattle-3d-online-free" element={<CrazyCattleOnline />} />
           {browserGames.map(game => (
             <Route key={game.path} path={game.path} element={<BrowserGamePage key={game.path} game={game} />} />
-          ))}
-          {hotGameRoutePages.map((game) => (
-            <Route key={game.path} path={game.path} element={<HotGamePage game={game} />} />
           ))}
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -1001,68 +702,19 @@ const MainContent = () => {
           </div>
         </div>
 
-        {/* Priority Row 2: High Search Demand Standalone Games */}
-        <div style={{ marginBottom: '2rem' }}>
-          <h3 style={{ fontSize: '1.2rem', color: '#0f172a', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span>🔥</span> High-Demand Daily Puzzles &amp; Browser Hits
-          </h3>
-          <div className="new-games-grid" style={{ marginBottom: '1.5rem' }}>
-            <Link to="/clues-by-sam" className="new-game-card">
-              <img src="/images/cluesbysam.jpg" alt="Clues by Sam" loading="lazy" />
-              <div className="new-game-card-body">
-                <span className="new-game-tag" style={{ background: '#e0e7ff', color: '#3730a3' }}>Daily Logic</span>
-                <h3>🔍 Clues by Sam</h3>
-                <p>Daily deductive grid puzzle. Find who is criminal and who is innocent without guessing.</p>
-                <strong>Full Walkthrough &amp; Clue Answers</strong>
-              </div>
-            </Link>
-            <Link to="/krillion" className="new-game-card">
-              <img src="/images/krillion.png" alt="Krillion" loading="lazy" />
-              <div className="new-game-card-body">
-                <span className="new-game-tag" style={{ background: '#fef08a', color: '#854d0e' }}>Daily Word Dive</span>
-                <h3>🌊 Krillion (Noillirk)</h3>
-                <p>Dive deep to discover rare marine words. Daily puzzle answers and practice archives.</p>
-                <strong>Daily Dive Rules &amp; Answers</strong>
-              </div>
-            </Link>
-            <Link to="/hop-earth" className="new-game-card">
-              <img src="/images/hop-earth.jpg" alt="Hop Earth" loading="lazy" />
-              <div className="new-game-card-body">
-                <span className="new-game-tag" style={{ background: '#dbeafe', color: '#1e40af' }}>Action</span>
-                <h3>🌍 Hop Earth</h3>
-                <p>Planetary precision jumping game. Master orbital physics and timing challenges.</p>
-                <strong>Controls &amp; Route Guide</strong>
-              </div>
-            </Link>
-            <Link to="/emoji-guess-master" className="new-game-card">
-              <img src="/images/emoji-guess-master.jpg" alt="Emoji Guess Master" loading="lazy" />
-              <div className="new-game-card-body">
-                <span className="new-game-tag" style={{ background: '#f3e8ff', color: '#6b21a8' }}>Puzzle Answers</span>
-                <h3>😀 Emoji Guess Master</h3>
-                <p>Decode emoji combination puzzles with full verified level solutions and hints.</p>
-                <strong>Level Solutions &amp; Answers</strong>
-              </div>
-            </Link>
-          </div>
-        </div>
-
-        {/* Priority Row 3+: All Remaining Games */}
+        {/* Priority Row 2: Credited Browser Physics Games */}
         <div>
-          <h3 style={{ fontSize: '1.2rem', color: '#334155', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span>🕹️</span> More Trending Browser Games (40+ Titles)
+          <h3 style={{ fontSize: '1.2rem', color: '#0f172a', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span>🕹️</span> Playable Browser Physics Games
           </h3>
           <div className="new-games-grid">
-            {hotGameUpdates.map((game) => (
+            {browserGames.map((game) => (
               <Link to={game.path} className="new-game-card" key={game.path}>
-                <img src={game.image} alt={`${game.title} preview`} loading="lazy" decoding="async" />
                 <div className="new-game-card-body">
-                  <span className="new-game-tag">{game.tag}</span>
-                  <h3>
-                    {game.icon && <span className="new-game-icon">{game.icon}</span>}
-                    {game.title}
-                  </h3>
-                  <p>{game.summary}</p>
-                  <strong>{game.recommendation}</strong>
+                  <span className="new-game-tag" style={{ background: '#eff6ff', color: '#1e40af' }}>Browser Physics</span>
+                  <h3>🕹️ {game.name}</h3>
+                  <p>{game.description}</p>
+                  <strong>By {game.developer} &bull; Play in Browser</strong>
                 </div>
               </Link>
             ))}

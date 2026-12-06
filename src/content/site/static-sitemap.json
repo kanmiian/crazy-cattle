@@ -7,90 +7,6 @@
     "priority": 1
   },
   {
-    "path": "/clues-by-sam",
-    "order": 1,
-    "lastmod": "2026-11-20",
-    "changefreq": "daily",
-    "priority": 1.0
-  },
-  {
-    "path": "/steal-a-brainrot",
-    "order": 2,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.9
-  },
-  {
-    "path": "/cheese-chompers",
-    "order": 3,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.8
-  },
-  {
-    "path": "/doodle-baseball",
-    "order": 4,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.8
-  },
-  {
-    "path": "/crazy-chicken",
-    "order": 5,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.8
-  },
-  {
-    "path": "/crazy-mouse-battle",
-    "order": 6,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.8
-  },
-  {
-    "path": "/italian-brainrot",
-    "order": 7,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.8
-  },
-  {
-    "path": "/italian-brainrot-clicker-2",
-    "order": 8,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.8
-  },
-  {
-    "path": "/nuts-and-bolts",
-    "order": 9,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.8
-  },
-  {
-    "path": "/coldplay-canoodle",
-    "order": 10,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.8
-  },
-  {
-    "path": "/chiikawa-puzzle",
-    "order": 11,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.8
-  },
-  {
-    "path": "/lovemoney",
-    "order": 12,
-    "lastmod": "2026-11-12",
-    "changefreq": "weekly",
-    "priority": 0.9
-  },
-  {
     "path": "/crazy-cattle-3d-mobile",
     "order": 54,
     "lastmod": "2026-11-12",
@@ -142,14 +58,14 @@
   {
     "path": "/crazy-cattle-3d-online",
     "order": 62,
-    "lastmod": "2026-11-12",
+    "lastmod": "2026-12-06",
     "changefreq": "weekly",
     "priority": 0.9
   },
   {
     "path": "/crazy-cattle-3d-download",
     "order": 63,
-    "lastmod": "2026-11-12",
+    "lastmod": "2026-12-06",
     "changefreq": "weekly",
     "priority": 0.8
   },
@@ -163,7 +79,7 @@
   {
     "path": "/cattle-crazy-3d",
     "order": 65,
-    "lastmod": "2026-11-12",
+    "lastmod": "2026-12-06",
     "changefreq": "weekly",
     "priority": 0.8
   },

@@ -15,137 +15,35 @@ On our website, you can experience the complete version of Crazy Cattle 3D direc
 - [Crazy Cattle 3D How to Play](https://cattlecrazy3d.com/crazy-cattle-3d-how-to-play): Complete beginner walkthrough covering controls, 4-phase match progression, and early-game survival.
 - [Crazy Cattle 3D How to Win](https://cattlecrazy3d.com/crazy-cattle-3d-how-to-win): Advanced collision meta, 45-degree flank angles, final circle tactics, and top 3 fatal mistakes to avoid.
 
-## Build A Ring Farm
-Build A Ring Farm is a browser farming incremental game page with an embedded playable web build, seed priority tips, current code status, crop upgrade strategy, and FAQ content for players searching for ring farm simulator guidance.
+## Sumo.io - Push Them Off
+Dash into opponents, control the middle and stay on a shrinking platform in this browser arena game.
 
-## BuildNow GG
-BuildNow GG is an established third-person build-and-shoot module with official CrazyGames play access, construction and edit controls, weapon roles, aim training, Freebuild, V-Arena, BoxFight, Zone Wars, private parties, and July 2026 update coverage.
+URL: https://cattlecrazy3d.com/games/sumo-io-push-them-off
+Developer: TASAKA STUDIO
 
-## Racing Limits
-Racing Limits is a high-vote traffic racing module with official CrazyGames play access, city and highway overtaking, four modes, one-way and two-way roads, three times of day, camera selection, nitro, manual gears, car upgrades, and July 2026 update coverage.
+## Lance Arena
+Steer a rider through a browser arena, collect orbs to extend your lance, and decide when to spend length on a dash.
 
-## HoodKill
-HoodKill is a Newgrounds puzzle-stealth-action module with official HTML5 play access, mask scouting, patrol reading, locked-room isolation, lantern setup, shotgun timing, noise response, reload recovery, and Global Game Jam 2026 context.
+URL: https://cattlecrazy3d.com/games/lance-arena
+Developer: PlayKovo
 
-## Scorching Light
-Scorching Light is a short Game Boy horror platformer module with official Newgrounds and Binjgb play access, deadly-light rules, environment blending, hidden-eye guidance, character-outline controls, retro platforming tips, and Summer Game Jam 2026 context.
+## Flail.io
+Build momentum on a chain, protect your fighter and time the sweep of your flail in a browser arena.
 
-## Sweetjong
-Sweetjong is a sweet mahjong match-three module with an official CrazyGames source link, limited tray strategy, layered tile guidance, frozen sweet rules, booster timing, and level-help keyword coverage.
+URL: https://cattlecrazy3d.com/games/flail-io
+Developer: TASAKA STUDIO
 
-## Pew Pew
-Pew Pew is an auto-fire airplane arcade module with an official CrazyGames source link, movement and power-up guidance, enemy wave positioning, boss survival tips, and short-form gameplay framing.
+## Sheep Climb
+Guide a sheep up a twisting staircase, choosing the next landing while platforms and traps change.
 
-## putt.day
-putt.day is a daily-friendly 3D mini-golf module with an official CrazyGames source link, 30-hole coverage, aim and power guidance, hazard planning, hole-in-one routes, score challenges, and Endless mode tips.
+URL: https://cattlecrazy3d.com/games/sheep-climb
+Developer: PlayKovo
 
-## Escape from Vlogger: Runaway
-Escape from Vlogger: Runaway is a stealth horror module with an official CrazyGames source link, room and lock puzzle guidance, item-location framing, patrol and hiding tips, chase recovery, and no-save session planning.
+## Gravity Flip
+Switch between the floor and ceiling to slip through gaps in a one-input gravity runner.
 
-## MagnetArrow
-MagnetArrow is a magnetic arcade upgrade module with an official CrazyGames source link, shard route guidance, timed energy strategy, mission and skin coverage, daily rewards, credits, and reset timing.
-
-## Obby: Supercar Race on Keyboard
-Obby: Supercar Race on Keyboard is a high-rated car obby module with an official CrazyGames source link, garage collection, speed upgrades, track obstacles, victory farming, area unlocks, rare cars, and rebirth guidance.
-
-## Slurp
-Slurp is a fruit slime juice simulator module with an official CrazyGames source link, production and machine upgrades, hybrid slime discovery, golden shiny hunting, delivery automation, and biome progression.
-
-## Need for Sheep: Idle Clicker
-Need for Sheep: Idle Clicker is a sheep farm incremental module with an official CrazyGames source link, active and idle income guidance, rare sheep unlocks, fence and flip upgrades, lightning boosts, offline rewards, quests, and prestige timing.
-
-## Help Me: Tricky Puzzle Games
-Help Me: Tricky Puzzle Games is a short brain teaser module with an official CrazyGames source link, prompt-reading strategy, green-target interactions, spoiler-light hints, level answers, and rescue solution coverage.
-
-## Base Defence
-Base Defence is a zombie merge strategy module with an official CrazyGames source link, hero placement guidance, troop merge order, lane coverage, upgrade decisions, and wave survival tips using both defence and defense keyword variants.
-
-## Cosplay Classified
-Cosplay Classified is a Newgrounds fixed-shooter module with an official Ruffle play link, left-click and Space controls, rapid-fire aiming guidance, score-run framing, creator context, and Summer Game Jam 2026 discovery terms.
-
-## Merge Clash
-Merge Clash is a merge battle module with an official CrazyGames playable source link, elemental hero merge guidance, dungeon wave tips, chest reward priorities, and July 14, 2026 new-list coverage.
-
-## Catch'N'Merge
-Catch'N'Merge is a catch-and-merge collection module with an official CrazyGames playable source link, creature catching strategy, flask overflow management, boulder avoidance tips, and short arcade content framing.
-
-## Fishing Anomaly
-Fishing Anomaly is a post-apocalyptic fishing module with an official CrazyGames playable source link, mutant fish guidance, anomaly-zone risk notes, artifact discovery framing, and light walkthrough content.
-
-## Brick Bounce Idle
-Brick Bounce Idle is an idle brick breaker module with an official CrazyGames playable source link, ball scaling guidance, cash upgrade priorities, damage breakpoint notes, prestige timing, and incremental number-guide coverage.
-
-## Iron Legion
-Iron Legion is a tank combat module with an official CrazyGames playable source link, control point tactics, tank role guidance, turret aiming notes, PvE practice tips, and July 7, 2026 update coverage.
-
-## Merge Team Tactics
-Merge Team Tactics is a merge-and-battle strategy module with official CrazyGames, Google Play, and App Store links, Elemon merge guidance, elemental counter notes, team synergy strategy, and high-vote merge keyword coverage.
-
-## Runic Rampage
-Runic Rampage is an action RPG module with official CrazyGames, Steam, and App Store links, hack-and-slash combo tips, dash and spell usage guidance, boss timing notes, rune-fragment routing, and browser-to-Steam discovery coverage.
-
-## Army Base Of America
-Army Base Of America is a military tycoon module with official CrazyGames and Google Play links, soldier training guidance, base expansion order, resource flow notes, troop upgrade strategy, and July 6, 2026 update coverage.
-
-## Float for Brainrots
-Float for Brainrots is a sea Brainrot collection module with an official playable source link, boat upgrade guidance, shark survival notes, rare Brainrot routing, and July 2026 CrazyGames trend coverage.
-
-## Steal Beanstalk for Brainrots
-Steal Beanstalk for Brainrots is a Brainrot stealing and beanstalk collection module with an official playable source link, beanstalk upgrade guidance, rare capture strategy, steal-defense notes, world unlock routing, and July 7 update coverage.
-
-## Lucky Blocks for Brainrots
-Lucky Blocks for Brainrots is a reward collection module with an official playable source link, lucky block drop strategy, Brainrot reward keywords, opening order tips, and collection loop recommendations.
-
-## Slide Out
-Slide Out is a penguin physics arena module with an official playable source link, iceberg bumping tips, power and angle strategy, last-bird-standing advice, and short arcade search coverage.
-
-## Vein Rush
-Vein Rush is a voxel mining module with an official playable source link, ore value framing, inventory management notes, pickaxe upgrade order, and July 7 update keyword coverage.
-
-## Robby Cross the Road for Brainrot
-Robby Cross the Road for Brainrot is a Brainrot road-crossing module with an official playable source link, traffic timing guidance, obby-style route tips, and new CrazyGames Brainrot trend coverage.
-
-## Unscrew Drop
-Unscrew Drop is a satisfying screw puzzle module with an official playable source link, screw order tips, gravity drop explanations, compact level strategy, and short walkthrough keyword coverage.
-
-## Ahagram
-Ahagram is a word puzzle module with an official playable source link, answer-friendly hint strategy, anagram solving guidance, vowel and suffix tips, and July 7 update search coverage.
-
-## Mega Hole Attack
-Mega Hole Attack is a black-hole arcade module with an official playable source link, weapon swallowing routes, hole growth tips, dragon boss strategy, and high-click arcade keyword coverage.
-
-## Fruitix Physics Puzzle
-Fruitix Physics Puzzle is a fruit merge and physics puzzle module with an official playable source link, placement strategy, stable stack guidance, casual battle notes, and fruit merge keyword coverage.
-
-## ABLOCKALYPSE
-ABLOCKALYPSE is a block roguelite module with an official playable source link, survival upgrade tips, wave control notes, early-run strategy, and new block roguelite keyword coverage.
-
-## Cars Arena
-Cars Arena is a hot car arena module with an embedded playable build, shrinking platform drift-survival tips, car battle strategy, and short-session driving game recommendation content.
-
-## Goal Gang
-Goal Gang is a multiplayer football module with an embedded playable web build, World Cup 2026 soccer keyword framing, teamwork tips, positioning notes, and quick match strategy content.
-
-## Imagine Island
-Imagine Island is a virtual island module with an embedded playable web build, monthly event checklist content, fishing and fashion notes, food obby tips, prop hunt guidance, and social-world update coverage.
-
-## Emoji Guess Master
-Emoji Guess Master is an updated CrazyGames emoji puzzle module with an embedded playable build, verified answer-hint strategy, level keyword framing, and FAQ content for players searching for emoji puzzle answers.
-
-## Dino World
-Dino World is a new CrazyGames dinosaur squad module with an embedded playable build, beginner upgrade route, squad-building recommendations, and fresh dinosaur game keyword coverage.
-
-## Captain Blast
-Captain Blast is a level-based puzzle adventure module with an embedded playable build, obstacle timing tips, stage strategy, and guide content for players searching after the June 30, 2026 update.
-
-## Hop Earth
-Hop Earth is a guide and official play gateway for Hop.Earth, the viral browser driving game that turns real road networks and elevation data into explorable 3D routes. It covers official access, account expectations, short-route setup, map-generation limits, custom races, speed comparison, browser performance, and common loading questions.
-
-## Krillion
-Krillion is a daily reverse-trivia browser puzzle featured at Dive #120. Our guide breaks down the 6 rarity scoring tiers (from 10-point Plankton to 100-point One in a Krillion), explains the 25-second prompt countdown, decodes the Noillirk reverse search surge, and links to the official krillion.io portal.
-
-## Krillion Unlimited
-Krillion Unlimited is the practice sandbox for the viral reverse-rarity trivia game Krillion. Our guide explains how to access unlimited rounds, replay archived daily dives, train for Hadal Trench 7,000m scores, test themed packs, and compare scores with friends.
+URL: https://cattlecrazy3d.com/games/gravity-flip
+Developer: PlayKovo
 
 ## Download Game
 If you want a standalone PC gaming experience with offline support and dedicated GPU rendering, download the official version of Crazy Cattle 3D created by Anna Mayberry directly from itch.io (https://annamayberry.itch.io/crazy-cattle-3d).
