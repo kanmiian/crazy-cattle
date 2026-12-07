@@ -1,5 +1,5 @@
 import { officialDownloadUrl, releaseFaq, unblockedGuide } from '../src/data/crazyCattleRelease.mjs';
-import { browserGames } from '../src/data/browserGames.mjs';
+import { browserGames, embedPermissions } from '../src/data/browserGames.mjs';
 import { homeGuide } from '../src/data/crazyCattleGuide.mjs';
 import { legacyGamesData } from './legacy-game-content.mjs';
 
@@ -146,9 +146,16 @@ async function runPrerender() {
       </header>
       <section id="game" class="browser-games" aria-labelledby="browser-games-heading">
         <h2 id="browser-games-heading">Play free physics games online</h2>
-        <p>These games are provided by PlayKovo.</p>
-        <ul class="browser-game-links">
-          ${browserGames.map(game => `<li><a href="${game.path}">${escapeHtml(game.name)}</a></li>`).join('')}
+        <p>Play any of these five credited HTML5 physics games right here in your browser, provided by PlayKovo.</p>
+        <div class="button-group">
+          ${browserGames.map((game, idx) => `<button type="button" class="${idx === 0 ? 'btn' : 'btn secondary'}" aria-pressed="${idx === 0 ? 'true' : 'false'}">Play ${escapeHtml(game.name)}</button>`).join('')}
+        </div>
+        <div class="browser-game-frame">
+          <iframe src="${browserGames[0].embedUrl}" title="${escapeHtml(browserGames[0].name)} on PlayKovo" loading="lazy" allow="${embedPermissions}" allowfullscreen></iframe>
+        </div>
+        <p>Developed by ${escapeHtml(browserGames[0].developer)}. Embedded in-page via <a href="${browserGames[0].source}" target="_blank" rel="noopener noreferrer">PlayKovo</a>.</p>
+        <ul class="browser-game-links" aria-label="Controls and guides">
+          ${browserGames.map(game => `<li><a href="${game.path}">${escapeHtml(game.name)} guide &amp; full page</a></li>`).join('')}
         </ul>
       </section>
       <section class="download-section" aria-labelledby="official-release">
@@ -188,20 +195,34 @@ async function runPrerender() {
   });
 
   for (const game of browserGames) {
+    const otherGames = browserGames.filter(item => item.slug !== game.slug);
     routesData.set(game.path, {
       title: game.title,
       description: game.description,
       canonical: `${BASE_URL}${game.path}`,
       schema: browserGameSchema(game),
+      extraSchema: game.faq && game.faq.length ? [faqSchema(game.faq)] : undefined,
       contentHtml: `
         <main class="browser-games">
-          <p><a href="/#game">More browser games</a></p>
+          <p><a href="/#game">&larr; Back to all browser physics games</a></p>
           <h1>${escapeHtml(game.name)}</h1>
           <p>${escapeHtml(game.description)}</p>
-          <p>Developed by ${escapeHtml(game.developer)}. Hosted by <a href="${game.source}">PlayKovo</a>.</p>
+          <div class="browser-game-frame">
+            <iframe src="${game.embedUrl}" title="${escapeHtml(game.name)} on PlayKovo" loading="lazy" allow="${embedPermissions}" allowfullscreen></iframe>
+          </div>
+          <p>Developed by ${escapeHtml(game.developer)}. Embedded in-page via <a href="${game.source}" target="_blank" rel="noopener noreferrer">PlayKovo</a>.</p>
           <article class="browser-game-guide">
-            ${game.sections.map(([heading, paragraph]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(paragraph)}</p></section>`).join('')}
-            <p><a href="/crazy-cattle-3d-guide">Read the Crazy Cattle 3D strategy guide</a></p>
+            ${game.sections.map(([heading, paragraphs]) => `<section><h2>${escapeHtml(heading)}</h2>${(Array.isArray(paragraphs) ? paragraphs : [paragraphs]).map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</section>`).join('')}
+            ${game.faq && game.faq.length ? `<section><h2>${escapeHtml(game.name)} Frequently Asked Questions</h2>${game.faq.map(({ q, a }) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}</section>` : ''}
+            <section>
+              <h2>More Free Browser Physics Games &amp; Crazy Cattle 3D Guides</h2>
+              <ul class="browser-game-links">
+                ${otherGames.map(other => `<li><a href="${other.path}">Play ${escapeHtml(other.name)} online</a></li>`).join('')}
+                <li><a href="/crazy-cattle-3d-guide">Crazy Cattle 3D Strategy &amp; Maps Guide</a></li>
+                <li><a href="/crazy-cattle-3d-how-to-play">How to Play Crazy Cattle 3D</a></li>
+                <li><a href="/crazy-cattle-3d-download">Download Official Crazy Cattle 3D on itch.io</a></li>
+              </ul>
+            </section>
           </article>
         </main>`
     });

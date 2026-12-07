@@ -15,11 +15,11 @@ Crazy Cattle 3D is a fun physics simulation game, available to play online or do
 - [Crazy Cattle 3D Mobile](https://cattlecrazy3d.com/crazy-cattle-3d-mobile): Touch-optimized mobile web version for smartphones and tablets
 - [Crazy Cattle 3D How to Play](https://cattlecrazy3d.com/crazy-cattle-3d-how-to-play): Beginner guide with PC & mobile controls, 4-phase match loop, and first 60s survival checklist
 - [Crazy Cattle 3D How to Win](https://cattlecrazy3d.com/crazy-cattle-3d-how-to-win): Pro tactics on 45-degree flank collisions, momentum scaling, final circle positioning, and avoiding common traps
-- [Sumo.io - Push Them Off](https://cattlecrazy3d.com/games/sumo-io-push-them-off): Dash into opponents, control the middle and stay on a shrinking platform in this browser arena game.
-- [Lance Arena](https://cattlecrazy3d.com/games/lance-arena): Steer a rider through a browser arena, collect orbs to extend your lance, and decide when to spend length on a dash.
-- [Flail.io](https://cattlecrazy3d.com/games/flail-io): Build momentum on a chain, protect your fighter and time the sweep of your flail in a browser arena.
-- [Sheep Climb](https://cattlecrazy3d.com/games/sheep-climb): Guide a sheep up a twisting staircase, choosing the next landing while platforms and traps change.
-- [Gravity Flip](https://cattlecrazy3d.com/games/gravity-flip): Switch between the floor and ceiling to slip through gaps in a one-input gravity runner.
+- [Sumo.io - Push Them Off](https://cattlecrazy3d.com/games/sumo-io-push-them-off): Play Sumo.io - Push Them Off free in your browser: dash into opponents, control the center, and survive a shrinking arena.
+- [Lance Arena](https://cattlecrazy3d.com/games/lance-arena): Play Lance Arena free in your browser: steer your rider, collect orbs to extend your lance, and time dashes in fast arena duels.
+- [Flail.io](https://cattlecrazy3d.com/games/flail-io): Play Flail.io free in your browser: build momentum on a chained flail, protect your core fighter, and time lethal swings.
+- [Sheep Climb](https://cattlecrazy3d.com/games/sheep-climb): Play Sheep Climb free in your browser: guide a sheep up a twisting staircase while timing hops past moving traps and narrow ledges.
+- [Gravity Flip](https://cattlecrazy3d.com/games/gravity-flip): Play Gravity Flip free in your browser: invert gravity between floor and ceiling with one input to clear fast corridor obstacles.
 - [Download Game](https://cattlecrazy3d.com/#download): Download the offline version from itch.io
 - [Game Features](https://cattlecrazy3d.com/#features): Physics-driven, multiple battle environments, unique characters, and more
 - [How to Play](https://cattlecrazy3d.com/#how-to-play): Learn how to control characters and achieve victory
