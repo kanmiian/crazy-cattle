@@ -22,7 +22,6 @@
       "destination": "/crazy-cattle-3d-online",
       "permanent": true
     },
-    { "source": "/clues-by-sam", "destination": "/", "permanent": true },
     { "source": "/steal-a-brainrot", "destination": "/", "permanent": true },
     { "source": "/cheese-chompers", "destination": "/", "permanent": true },
     { "source": "/doodle-baseball", "destination": "/", "permanent": true },

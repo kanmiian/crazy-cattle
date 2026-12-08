@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { findHotGameByPath } from '../data/gameRegistry';
 import { browserGames } from '../data/browserGames.mjs';
 import { unblockedGuide } from '../data/crazyCattleRelease.mjs';
+import { cluesBySam } from '../data/cluesBySam.mjs';
 
 const SEO = ({ title, description, keywords }) => {
   const location = useLocation();
@@ -186,9 +187,9 @@ const SEO = ({ title, description, keywords }) => {
         };
       case '/clues-by-sam':
         return {
-          title: 'Clues by Sam – Play Free Online + Full Answers & Walkthrough',
-          description: 'Play Clues by Sam online for free! Daily logic deduction walkthrough, clue puzzle answers, rules, and strategies to identify criminals and innocents without guessing.',
-          canonical: `${baseUrl}/clues-by-sam`
+          title: cluesBySam.title,
+          description: cluesBySam.description,
+          canonical: `${baseUrl}${cluesBySam.path}`
         };
       case '/cheese-chompers':
         return {

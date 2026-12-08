@@ -1,6 +1,7 @@
 import { officialDownloadUrl, releaseFaq, unblockedGuide } from '../src/data/crazyCattleRelease.mjs';
 import { browserGames, embedPermissions } from '../src/data/browserGames.mjs';
 import { homeGuide } from '../src/data/crazyCattleGuide.mjs';
+import { cluesBySam } from '../src/data/cluesBySam.mjs';
 import { legacyGamesData } from './legacy-game-content.mjs';
 
 function getRelatedGames(targetGame, allGames) {
@@ -158,6 +159,7 @@ async function runPrerender() {
           ${browserGames.map(game => `<li><a href="${game.path}">${escapeHtml(game.name)} guide &amp; full page</a></li>`).join('')}
         </ul>
       </section>
+      <div class="browser-games"><p>For a daily logic puzzle, read the <a href="/clues-by-sam">Clues by Sam guide</a>.</p></div>
       <section class="download-section" aria-labelledby="official-release">
         <h2 id="official-release">Official desktop release</h2>
         <img src="/images/crazycattle-preview.webp" alt="Crazy Cattle 3D gameplay" width="640" height="480" style="max-width:100%;height:auto;margin:0 auto;" />
@@ -427,6 +429,28 @@ async function runPrerender() {
           <p>cattlecrazy3d.com is an independent fan community and gameplay guide site. The original Crazy Cattle 3D was created by indie developer <strong>Anna Mayberry</strong>. The official standalone desktop build is hosted on <a href="https://annamayberry.itch.io/crazy-cattle-3d" target="_blank" rel="noopener noreferrer">Anna Mayberry on itch.io</a>.</p>
         </div>
       </div>
+    `
+  });
+
+  routesData.set(cluesBySam.path, {
+    title: cluesBySam.title,
+    description: cluesBySam.description,
+    canonical: `${BASE_URL}${cluesBySam.path}`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: cluesBySam.title,
+      url: `${BASE_URL}${cluesBySam.path}`,
+      description: cluesBySam.description
+    },
+    contentHtml: `
+      <article class="home-strategy-guide">
+        <h1>${escapeHtml(cluesBySam.heading)}</h1>
+        <p>${escapeHtml(cluesBySam.intro)}</p>
+        <p><a href="${cluesBySam.url}">Play the original Clues by Sam</a></p>
+        ${cluesBySam.sections.map(([heading, paragraphs]) => `<section><h2>${escapeHtml(heading)}</h2>${paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</section>`).join('')}
+        <p><a href="/#game">Explore the browser games</a></p>
+      </article>
     `
   });
 

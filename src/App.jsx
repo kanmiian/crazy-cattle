@@ -22,6 +22,7 @@ const CrazyCattleGuide = lazy(() => import('./components/CrazyCattleGuide'))
 const CattleCrazy3D = lazy(() => import('./components/CattleCrazy3D'))
 const CrazyCattleHowToPlay = lazy(() => import('./components/CrazyCattleHowToPlay'))
 const CrazyCattleHowToWin = lazy(() => import('./components/CrazyCattleHowToWin'))
+const CluesBySam = lazy(() => import('./components/CluesBySam'))
 const NotFound = lazy(() => import('./components/NotFound'))
 
 // 加载占位符组件
@@ -503,6 +504,7 @@ const AppContent = () => {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/faq" element={<FAQ />} />
+          <Route path="/clues-by-sam" element={<CluesBySam />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/crazy-cattle-3d-mobile" element={<CrazyCattle3DMobile />} />
@@ -549,6 +551,7 @@ const MainContent = () => {
       </div>
 
       <BrowserArcade />
+      <div className="browser-games"><p>For a daily logic puzzle, read the <Link to="/clues-by-sam">Clues by Sam guide</Link>.</p></div>
 
       <section className="download-section" aria-labelledby="official-release">
         <h2 id="official-release">Official desktop release</h2>
