@@ -301,6 +301,10 @@ const Navigation = () => {
             </button>
           </div>
           <div className="games-list">
+            <Link to="/clues-by-sam" className="game-link" onClick={() => setIsGameDrawerOpen(false)}>
+              <span className="game-icon">🧩</span>
+              <span className="game-name">Clues by Sam</span>
+            </Link>
             <div style={{ padding: '8px 12px', fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Crazy Cattle 3D Hub</div>
             <Link to="/crazy-cattle-3d-unblocked" className="game-link" onClick={() => setIsGameDrawerOpen(false)}>
               <span className="game-icon">🔓</span>
@@ -358,6 +362,7 @@ const Navigation = () => {
             <button onClick={() => scrollToSection('requirements')} className="mobile-nav-link">⚙️ Requirements</button>
           </div>
           <div className="mobile-games-links">
+            <Link to="/clues-by-sam" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>🧩 Clues by Sam</Link>
             <Link to="/crazy-cattle-3d-guide" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>📖 Strategy Guide</Link>
             <Link to="/crazy-cattle-3d-how-to-play" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>🎮 How to Play</Link>
             <Link to="/crazy-cattle-3d-how-to-win" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>🏆 How to Win</Link>

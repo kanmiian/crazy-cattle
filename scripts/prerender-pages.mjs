@@ -644,6 +644,7 @@ async function runPrerender() {
     // 确定目标目录与文件路径
     let targetFilePath;
     if (routePath === '/') {
+      html = html.replace('</head>', '  <meta name="msvalidate.01" content="C757BC1431209F2AC36734A9A9BE66A6" />\n  </head>');
       targetFilePath = path.join(distDir, 'index.html');
     } else {
       const targetSubDir = path.join(distDir, routePath.replace(/^\//, ''));
