@@ -1,4 +1,4 @@
-import { officialDownloadUrl, releaseFaq, unblockedGuide } from '../src/data/crazyCattleRelease.mjs';
+import { officialDownloadUrl, releaseFaq, unblockedBrowserGame, unblockedGuide } from '../src/data/crazyCattleRelease.mjs';
 import { browserGames, embedPermissions } from '../src/data/browserGames.mjs';
 import { homeGuide } from '../src/data/crazyCattleGuide.mjs';
 import { cluesBySam } from '../src/data/cluesBySam.mjs';
@@ -235,19 +235,26 @@ async function runPrerender() {
     title: unblockedGuide.title,
     description: unblockedGuide.description,
     canonical: `${BASE_URL}/crazy-cattle-3d-unblocked`,
+    schema: faqSchema(unblockedGuide.faq),
     contentHtml: `
       <main class="game-page unblocked-page">
         <header class="game-header">
           <h1>${escapeHtml(unblockedGuide.heading)}</h1>
           <p class="game-description-header">${escapeHtml(unblockedGuide.intro)}</p>
-          <div class="game-actions">
-            <a href="${officialDownloadUrl}" class="btn primary">Download on itch.io</a>
-            <a href="/crazy-cattle-3d-guide" class="btn secondary">Read the strategy guide</a>
-          </div>
         </header>
+        <section class="browser-games" aria-label="Play the Sumo.io browser alternative">
+          <div class="browser-game-frame"><iframe src="${unblockedBrowserGame.embedUrl}" title="${escapeHtml(unblockedBrowserGame.name)} on PlayKovo" loading="lazy" allow="${embedPermissions}" allowfullscreen></iframe></div>
+          <p>Developed by ${escapeHtml(unblockedBrowserGame.developer)}. Embedded in-page via <a href="${unblockedBrowserGame.source}" rel="noopener noreferrer">PlayKovo</a>.</p>
+          <p><a href="#official-download">Get the original desktop game</a></p>
+        </section>
         <article class="home-strategy-guide">
+          <h2>How to play Sumo.io</h2>
+          <ol><li>Open the player and start a round.</li><li>Move toward the center of the ring.</li><li>Dash into rivals to push them out.</li><li>Stay on the shrinking platform.</li></ol>
           ${unblockedGuide.sections.map(([heading, paragraph]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(paragraph)}</p></section>`).join('')}
-          <p>For a game you can play directly in your browser, see the <a href="/#game">separate browser games on the homepage</a>.</p>
+          <section id="official-download"><h2>Prefer the downloadable version?</h2><p>The original is a pay-what-you-want desktop download for Windows, macOS and Linux. <a href="${officialDownloadUrl}">Download it from the creator on itch.io</a>.</p></section>
+          <p><a href="/#game">Browse the homepage game list</a> · <a href="/crazy-cattle-3d-guide">Read the desktop strategy guide</a></p>
+          <h2>Frequently asked questions</h2>
+          ${unblockedGuide.faq.map(({q,a}) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}
         </article>
       </main>`
   });

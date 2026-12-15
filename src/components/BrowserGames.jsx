@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { browserGames, embedPermissions } from '../data/browserGames.mjs';
 
-function GameFrame({ game }) {
+export function GameFrame({ game }) {
   return (
     <div className="browser-game-frame">
       <iframe
@@ -16,7 +16,7 @@ function GameFrame({ game }) {
   );
 }
 
-function GameCredit({ game }) {
+export function GameCredit({ game }) {
   return (
     <p>
       Developed by {game.developer}. Embedded in-page via{' '}
